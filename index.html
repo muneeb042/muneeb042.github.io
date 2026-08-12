@@ -132,11 +132,75 @@
       <section id="projects" class="section">
         <p class="section__label"><span>03 &middot; Projects</span><span>3</span></p>
         <h2 class="visually-hidden">Projects</h2>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Low-Resource Neural Machine Translation for Kashmiri</h3>
+            <p class="item__meta">Independent research &middot; English &harr; Kashmiri</p>
+            <p class="item__summary">
+              While building a from-scratch translation system for Kashmiri, I found that
+              <strong>72% of the FLORES-200 Kashmiri test set has a twin in the public corpora
+              everyone trains on</strong> &mdash; invisible to exact-hash leakage guards, which
+              return zero. Removing it costs 0.74% of the training data. The resulting 52.3M
+              model matches NLLB-600M into Kashmiri at a fraction of the size, and lags it out of
+              Kashmiri; the write-up gives both directions.
+            </p>
+            <ul class="chips">
+              <li><a class="chip" href="projects/kashmiri-nmt.html">Full write-up</a></li>
+            </ul>
+          </div>
+          <p class="item__year">2026</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Autoregressive Transformer from First Principles</h3>
+            <p class="item__meta">Foundations &middot; PyTorch, no high-level LLM libraries</p>
+            <p class="item__summary">
+              A byte-pair-encoding tokenizer, causal self-attention, and the complete pretraining
+              and evaluation loop written from scratch; then GPT-2 weight loading, architectural
+              surgery for downstream classification, and instruction finetuning to study
+              behaviour under distribution shift. Built to understand the machinery, not to
+              advance it.
+            </p>
+          </div>
+          <p class="item__year">2025</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Skull Stripping for Brain MRI</h3>
+            <p class="item__meta">Classical computer vision &middot; thresholding and morphology</p>
+            <p class="item__summary">
+              An end-to-end pipeline from 3D volumes to brain-extracted slices, using a custom
+              row-wise intensity algorithm with morphological post-processing.
+            </p>
+          </div>
+          <p class="item__year">2023</p>
+        </article>
       </section>
 
       <section id="experience" class="section">
         <p class="section__label"><span>04 &middot; Experience</span><span>2</span></p>
         <h2 class="visually-hidden">Experience</h2>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Teaching Assistant &mdash; NIT Srinagar</h3>
+            <p class="item__meta">Python Programming Lab &middot; Computer Networks Lab</p>
+          </div>
+          <p class="item__year">2025&ndash;</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">AI Training Specialist &mdash; Scale AI / Outlier</h3>
+            <p class="item__meta">
+              RLHF data, prompt design, and model evaluation across Python, Java, and C++
+            </p>
+          </div>
+          <p class="item__year">2024&ndash;</p>
+        </article>
       </section>
 
       <section id="contact" class="section">
