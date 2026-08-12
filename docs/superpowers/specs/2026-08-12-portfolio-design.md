@@ -400,7 +400,10 @@ into the page header. No hamburger — five items do not need a menu.
 - Rail entries are **real anchors**: navigation works with JavaScript disabled. The scroll-spy
   highlight is progressive enhancement via `IntersectionObserver`.
 - `prefers-reduced-motion` honoured.
-- Contrast: ink/ground ≈ 16:1, cobalt/ground ≈ 6.9:1, muted/ground ≈ 5.3:1 — all pass WCAG AA.
+- Contrast (computed, WCAG 2.1 relative luminance): ink/ground **18.6:1**, cobalt/ground
+  **5.8:1**, muted/ground **5.3:1**. All pass AA for normal text; ink passes AAA. Cobalt at
+  5.8:1 passes AA but **not** AAA, so it is never used for long-form body text — only links,
+  chips, and the rail marker. An automated test pins these values.
 - Results tables wrap in an `overflow-x: auto` container; the page body never scrolls sideways.
 
 **Light palette only, deliberately.** The Swiss direction is a committed look; a half-hearted
