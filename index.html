@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muneeb Ahmad Ganie &mdash; Multimodal AI</title>
+    <meta
+      name="description"
+      content="Muneeb Ahmad Ganie — M.Tech CSE at NIT Srinagar working on multimodal AI: how vision-language models ground, read, and reason over real interfaces and documents. Seeking a PhD position for Fall 2027."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://muneeb042.github.io/" />
+    <meta property="og:title" content="Muneeb Ahmad Ganie — Multimodal AI" />
+    <meta
+      property="og:description"
+      content="M.Tech CSE at NIT Srinagar working on multimodal AI. ECCV 2026 co-author. Seeking a PhD position for Fall 2027."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muneeb Ahmad Ganie",
+        "url": "https://muneeb042.github.io/",
+        "jobTitle": "M.Tech Researcher",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Institute of Technology Srinagar"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Jadavpur University"
+        },
+        "knowsAbout": [
+          "Multimodal AI",
+          "Vision-Language Models",
+          "Document Understanding",
+          "Low-Resource Machine Translation"
+        ],
+        "sameAs": ["https://github.com/muneeb042"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="rail" aria-label="Sections">
+      <p class="rail__id">Muneeb<br />Ahmad<br />Ganie</p>
+      <a class="rail__link rail__link--current" href="#index">01 Index</a>
+      <a class="rail__link" href="#research">02 Research</a>
+      <a class="rail__link" href="#projects">03 Projects</a>
+      <a class="rail__link" href="#experience">04 Experience</a>
+      <a class="rail__link" href="#contact">05 Contact</a>
+      <p class="rail__foot">M.Tech CSE<br />NIT Srinagar<br />PhD &middot; Fall 2027</p>
+    </nav>
+
+    <main class="page" id="main">
+      <section id="index">
+        <h1>Muneeb Ahmad Ganie</h1>
+        <p class="lede">
+          I work on <strong>multimodal AI</strong> &mdash; how vision&ndash;language models
+          ground, read, and reason over real interfaces and documents rather than curated
+          benchmark images.
+        </p>
+        <p class="lede lede--secondary">
+          M.Tech CSE at NIT Srinagar. My current research asks whether document-understanding
+          VLMs can be made substantially cheaper without destroying the relational reasoning
+          those tasks depend on. Previously co-authored a clinical GUI grounding benchmark at
+          ECCV 2026. Looking for a PhD position starting Fall 2027.
+        </p>
+        <ul class="linkrow">
+          <li><a href="cv.pdf">Curriculum Vitae</a></li>
+          <li><a href="https://github.com/muneeb042">GitHub</a></li>
+          <li><a href="mailto:muneebmushtaq042@gmail.com">Email</a></li>
+        </ul>
+      </section>
+
+      <section id="research" class="section">
+        <p class="section__label"><span>02 &middot; Research</span><span>2</span></p>
+        <h2 class="visually-hidden">Research</h2>
+
+        <article class="item">
+          <div>
+            <p class="badge">ECCV 2026 &middot; Poster</p>
+            <h3 class="item__title">
+              MedSPOT: A Workflow-Aware Sequential Grounding Benchmark for Clinical GUI
+            </h3>
+            <p class="item__meta">
+              Rozain Shakeel, Abdul Rahman Mohammad Ali, <strong>Muneeb Mushtaq</strong>,
+              Tausifa Jan Saleem, Tajamul Ashraf &middot; <em>ECCV 2026</em>
+            </p>
+            <p class="item__summary">
+              Medical software is used in sequences, not single clicks. We built 216 task-driven
+              videos across 10 clinical platforms &mdash; 597 annotated keyframes, each task two
+              to three interdependent grounding steps &mdash; and scored 16 multimodal LLMs under
+              a protocol that halts at the first error, so mistakes propagate the way they would
+              in a clinic. Accuracy that looks acceptable on single-step grounding degrades
+              substantially over two or three dependent steps.
+            </p>
+            <ul class="chips">
+              <li><a class="chip" href="https://arxiv.org/abs/2603.19993">arXiv</a></li>
+              <li>
+                <a class="chip" href="https://rozainmalik.github.io/MedSPOT_web/">Project site</a>
+              </li>
+            </ul>
+            <p class="note">
+              My contribution: curated two-thirds of the benchmark data, and designed the
+              evaluation framework and failure taxonomy &mdash; Step Hit Rate, Step-1 Accuracy,
+              Weighted Prefix Score, Task Completion Accuracy, and the six-class error analysis.
+            </p>
+          </div>
+          <p class="item__year">2026</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <p class="badge badge--wip">In progress &middot; M.Tech</p>
+            <h3 class="item__title">Token Compression for Document-Understanding VLMs</h3>
+            <p class="item__meta">Sole author &middot; <em>ongoing</em></p>
+            <p class="item__summary">
+              Running large multimodal models over documents and tables is expensive, and the
+              obvious fixes &mdash; dropping or pooling visual tokens &mdash; remove exactly the
+              spatial relationships that table and form reasoning depend on. A survey of the field
+              paired with a controlled study testing whether the proposed direction survives that
+              trade-off.
+            </p>
+          </div>
+          <p class="item__year">2026&ndash;</p>
+        </article>
+      </section>
+
+      <section id="projects" class="section">
+        <p class="section__label"><span>03 &middot; Projects</span><span>3</span></p>
+        <h2 class="visually-hidden">Projects</h2>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Low-Resource Neural Machine Translation for Kashmiri</h3>
+            <p class="item__meta">Independent research &middot; English &harr; Kashmiri</p>
+            <p class="item__summary">
+              While building a from-scratch translation system for Kashmiri, I found that
+              <strong>72% of the FLORES-200 Kashmiri test set has a twin in the public corpora
+              everyone trains on</strong> &mdash; invisible to exact-hash leakage guards, which
+              return zero. Removing it costs 0.74% of the training data. The resulting 52.3M
+              model matches NLLB-600M into Kashmiri at a fraction of the size, and lags it out of
+              Kashmiri; the write-up gives both directions.
+            </p>
+            <ul class="chips">
+              <li><a class="chip" href="projects/kashmiri-nmt.html">Full write-up</a></li>
+            </ul>
+          </div>
+          <p class="item__year">2026</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Autoregressive Transformer from First Principles</h3>
+            <p class="item__meta">Foundations &middot; PyTorch, no high-level LLM libraries</p>
+            <p class="item__summary">
+              A byte-pair-encoding tokenizer, causal self-attention, and the complete pretraining
+              and evaluation loop written from scratch; then GPT-2 weight loading, architectural
+              surgery for downstream classification, and instruction finetuning to study
+              behaviour under distribution shift. Built to understand the machinery, not to
+              advance it.
+            </p>
+          </div>
+          <p class="item__year">2025</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Skull Stripping for Brain MRI</h3>
+            <p class="item__meta">Classical computer vision &middot; thresholding and morphology</p>
+            <p class="item__summary">
+              An end-to-end pipeline from 3D volumes to brain-extracted slices, using a custom
+              row-wise intensity algorithm with morphological post-processing.
+            </p>
+          </div>
+          <p class="item__year">2023</p>
+        </article>
+      </section>
+
+      <section id="experience" class="section">
+        <p class="section__label"><span>04 &middot; Experience</span><span>2</span></p>
+        <h2 class="visually-hidden">Experience</h2>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">Teaching Assistant &mdash; NIT Srinagar</h3>
+            <p class="item__meta">Python Programming Lab &middot; Computer Networks Lab</p>
+          </div>
+          <p class="item__year">2025&ndash;</p>
+        </article>
+
+        <article class="item">
+          <div>
+            <h3 class="item__title">AI Training Specialist &mdash; Scale AI / Outlier</h3>
+            <p class="item__meta">
+              RLHF data, prompt design, and model evaluation across Python, Java, and C++
+            </p>
+          </div>
+          <p class="item__year">2024&ndash;</p>
+        </article>
+      </section>
+
+      <section id="contact" class="section">
+        <p class="section__label"><span>05 &middot; Contact</span></p>
+        <h2 class="visually-hidden">Contact</h2>
+        <p class="lede">
+          I am looking for a PhD position starting Fall 2027 and am happy to hear from
+          prospective supervisors, collaborators, and anyone working on Kashmiri language
+          technology.
+        </p>
+        <ul class="linkrow">
+          <li><a href="mailto:muneebmushtaq042@gmail.com">muneebmushtaq042@gmail.com</a></li>
+          <li><a href="https://github.com/muneeb042">github.com/muneeb042</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="js/nav.js"></script>
+  </body>
+</html>

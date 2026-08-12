@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Low-Resource NMT for Kashmiri &mdash; Muneeb Ahmad Ganie</title>
+    <meta
+      name="description"
+      content="A from-scratch English-Kashmiri translation system, and the discovery that 72% of the FLORES-200 Kashmiri test set is contaminated by the public corpora everyone trains on."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://muneeb042.github.io/projects/kashmiri-nmt.html" />
+    <meta property="og:title" content="Low-Resource NMT for Kashmiri" />
+    <meta
+      property="og:description"
+      content="72% of the FLORES-200 Kashmiri test set is contaminated, and exact-hash guards return zero."
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/print.css" media="print" />
+  </head>
+  <body class="writeup">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="rail" aria-label="Sections">
+      <p class="rail__back"><a href="../index.html">&larr; Index</a></p>
+      <a class="rail__link rail__link--current" href="#why">01 Why Kashmiri</a>
+      <a class="rail__link" href="#contamination">02 Contamination</a>
+      <a class="rail__link" href="#corpus">03 Corpus</a>
+      <a class="rail__link" href="#model">04 Model</a>
+      <a class="rail__link" href="#results">05 Results</a>
+      <a class="rail__link" href="#nulls">06 What didn't work</a>
+      <a class="rail__link" href="#limits">07 Limitations</a>
+    </nav>
+
+    <main class="page" id="main">
+      <p class="writeup__kicker">Project &middot; Independent research &middot; 2026</p>
+      <h1>Low-Resource Neural Machine Translation for Kashmiri</h1>
+      <p class="abstract">
+        A 52.3M-parameter Transformer trained from scratch on a 10.75&nbsp;GiB slice of a shared
+        H100 reaches parity with NLLB-600M translating into Kashmiri, at roughly a twelfth of the
+        parameters &mdash; and lags it clearly in the other direction. Getting a trustworthy
+        number at all required first discovering that
+        <strong>72% of the standard FLORES-200 Kashmiri test set is contaminated</strong> by the
+        public corpora everyone trains on, and that exact-hash leakage guards return zero
+        against it.
+      </p>
+
+      <section id="why" class="section">
+        <p class="section__label"><span>01 &middot; Why Kashmiri</span></p>
+        <h2>The text exists. Machines cannot read it.</h2>
+        <p class="prose">
+          Kashmiri is usually described as low-resource in the sense that little text exists.
+          That is not quite right, and the difference matters for what you build. Decades of
+          Kashmiri publishing &mdash; books, newspapers, roughly forty-five years of
+          <em>Anhaar</em> &mdash; sit in InPage, a typesetting system that encodes glyphs in the
+          Unicode <strong>Private Use Area</strong>. Every character extracts as U+F000&ndash;F0FF.
+          The corpus is not missing; it is unreadable to every tool that would consume it.
+        </p>
+        <p class="prose">
+          What does get collected is often mislabelled. AI4Bharat's Sangraha is a flagship Indic
+          corpus, and I found its <code>verified/kas</code> split is
+          <strong>0.3% Kashmiri</strong> across 297 documents &mdash; the rest is Persian, Hindi,
+          Romanized Bollywood lyrics, and English web copy. I am a native Kashmiri speaker, which
+          is the only reason that was quick to establish rather than a research project of its
+          own.
+        </p>
+      </section>
+
+      <section id="contamination" class="section">
+        <p class="section__label"><span>02 &middot; Contamination</span></p>
+        <h2>72% of the FLORES-200 Kashmiri test set is already in the training pool</h2>
+        <p class="prose">
+          <strong>729 of 1,012 FLORES-200 <code>kas_Arab</code> devtest segments have a twin in a
+          corpus built from BPCC and NLLB</strong> &mdash; 722 of 997 on the dev split. These are
+          the same sentences, differing by a stripped trailing period or a single diacritic.
+        </p>
+        <p class="prose">
+          <strong>Exact-hash leakage guards return zero against this.</strong> A hash list is
+          defeated entirely by one missing full stop; the overlap only becomes visible under
+          punctuation-and-case normalisation. My own guard had been passing cleanly for weeks.
+        </p>
+        <p class="prose">
+          Removing the contaminated material costs <strong>0.74% of the training corpus</strong>
+          &mdash; 1,458 pairs. Every removal is logged with its row, side, match kind, score, and
+          the FLORES line it matched. Decontaminating the <em>test</em> set was the wrong remedy:
+          at 72% exposure it would have left roughly 283 usable segments.
+        </p>
+        <p class="prose">
+          Two things keep this from being a self-serving finding. FLORES+ does not fix it &mdash;
+          its <code>kas_Arab</code> is byte-identical to FLORES-200 across all 1,012 rows. And
+          <strong>baseline exposure is unresolved in both directions</strong>, not favourable to
+          me: IndicTrans2 is built by the same group that authors BPCC, Microsoft's training data
+          is undisclosed, and NLLB's held-out status is likely but unverified. I cannot claim my
+          baselines are clean, so I do not.
+        </p>
+      </section>
+
+      <section id="corpus" class="section">
+        <p class="section__label"><span>03 &middot; Corpus</span></p>
+        <h2>212,424 pairs, and a filter that was quietly discarding good ones</h2>
+        <p class="prose">
+          The final decontaminated corpus is <strong>212,424 training pairs and 969 dev
+          pairs</strong>, assembled from eight heterogeneous sources through a pipeline of
+          normalisation, length filtering, language identification, exact cross-source
+          deduplication, near-duplicate detection, and a leakage guard, with LaBSE and LASER
+          alignment scores retained as metadata.
+        </p>
+        <p class="prose">
+          The language-ID stage looked like it worked. It was discarding roughly
+          <strong>23,000 genuine pairs</strong>. The cause was not a bug in the matching code but
+          a flaw in the heuristic itself: <code>is_kashmiri</code> keyed on marker
+          <em>diacritics</em>, and Kashmiri is very commonly written without them. Text that was
+          unambiguously Kashmiri failed to be recognised as Kashmiri. Replacing the test with a
+          diacritic-independent function-word lexicon raised recall to
+          <strong>80.3%</strong> (95% CI 79.5&ndash;81.5).
+        </p>
+        <p class="prose">
+          That figure should never be quoted bare. Recall is almost entirely a function of
+          sentence length &mdash; it falls to <strong>33.6% at one to four tokens</strong>. And
+          keeping shared function words such as <span lang="ks">&#1705;&#1740;&#1575;</span> and
+          <span lang="ks">&#1705;&#1585;</span>, on a native-speaker judgement, carries a measured
+          <strong>26.0% Urdu false-positive rate</strong>. Both are prices I chose to pay, and
+          both belong next to the headline number.
+        </p>
+      </section>
+
+      <section id="model" class="section">
+        <p class="section__label"><span>04 &middot; Model</span></p>
+        <h2>52.3M parameters, trained on a 10.75&nbsp;GiB slice of a shared GPU</h2>
+        <p class="prose">
+          A from-scratch encoder&ndash;decoder. No pretrained initialisation, no distillation
+          &mdash; the point was to find out what a small model trained carefully on a clean
+          corpus can do for a language the large multilingual systems serve badly.
+        </p>
+        <dl class="spec">
+          <dt>Parameters</dt>
+          <dd>52,330,496</dd>
+          <dt>Vocabulary</dt>
+          <dd>Joint 16k SentencePiece unigram over English and Kashmiri, tied embeddings</dd>
+          <dt>Direction</dt>
+          <dd>
+            Control symbols <code>&lt;2en&gt;</code> / <code>&lt;2ks&gt;</code>; the tag names the
+            target. Each pair yields two training examples.
+          </dd>
+          <dt>Architecture</dt>
+          <dd>Post-LN, sinusoidal positional encoding, label smoothing 0.1</dd>
+          <dt>Schedule</dt>
+          <dd>Noam, bf16 AMP, token-budget batching (4000 tokens &times; 8 accumulation)</dd>
+          <dt>Hardware</dt>
+          <dd>A 10.75&nbsp;GiB MIG slice of a shared H100 NVL &mdash; not a whole GPU</dd>
+          <dt>Decoding</dt>
+          <dd>Beam 5, length penalty 0.6</dd>
+          <dt>Checkpoint</dt>
+          <dd>
+            Plain average of the last five checkpoints, which involves
+            <strong>no model selection</strong> &mdash; preferred over a best-on-dev checkpoint
+          </dd>
+        </dl>
+      </section>
+
+      <section id="results" class="section">
+        <p class="section__label"><span>05 &middot; Results</span></p>
+        <h2>Parity into Kashmiri; a clear deficit out of it</h2>
+        <div class="tablewrap">
+          <table>
+            <caption>
+              FLORES-200 devtest, chrF++ and BLEU, beam 5, averaged checkpoint. Every system
+              scored through the same evaluation path.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Params</th>
+                <th scope="col">En&rarr;Ks chrF++</th>
+                <th scope="col">En&rarr;Ks BLEU</th>
+                <th scope="col">Ks&rarr;En chrF++</th>
+                <th scope="col">Ks&rarr;En BLEU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ours">
+                <td>Ours &mdash; from scratch</td><td>52.3M</td>
+                <td>31.87</td><td>5.78</td><td>45.87</td><td>19.15</td>
+              </tr>
+              <tr class="ours">
+                <td>Ours &mdash; capacity arm</td><td>64.9M</td>
+                <td>31.88</td><td>5.65</td><td>46.49</td><td>19.69</td>
+              </tr>
+              <tr>
+                <td>NLLB-600M</td><td>600M</td>
+                <td>31.06</td><td>5.20</td><td>53.52</td><td>28.49</td>
+              </tr>
+              <tr>
+                <td>NLLB-1.3B</td><td>1.3B</td>
+                <td>32.23</td><td>5.58</td><td>57.24</td><td>33.05</td>
+              </tr>
+              <tr>
+                <td>IndicTrans2-1B, zero-shot</td><td>1B</td>
+                <td>34.78</td><td>6.85</td><td>59.66</td><td>35.96</td>
+              </tr>
+              <tr>
+                <td>Microsoft Translator</td><td>undisclosed</td>
+                <td>35.20</td><td>7.04</td><td>61.84</td><td>38.10</td>
+              </tr>
+              <tr>
+                <td>koshur-kouter (Gemma-3 4.5B)</td><td>4.5B</td>
+                <td>28.77</td><td>4.04</td><td>46.87</td><td>20.59</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">
+          The result is asymmetric, and the asymmetry is the honest headline. Into Kashmiri, 52.3M
+          parameters reach <strong>parity with NLLB-600M</strong> at roughly a twelfth of the
+          size. Out of Kashmiri the same model is <strong>7.65 chrF++ behind</strong> that same
+          baseline, and further behind the larger systems &mdash; English generation is where
+          massive multilingual pretraining earns its keep. Reporting only the first half would
+          make the first half unbelievable.
+        </p>
+        <p class="prose">
+          Two methodological notes. The two headline figures are
+          <strong>reproducible to sixteen significant figures</strong> across two independent
+          evaluation jobs, verified by a gate that re-scores an existing checkpoint after any
+          change to the model or decode path. And the baselines were re-run at both beam 4 and
+          beam 5: beam 4 reproduced bit-exact, and moving to beam 5 shifts any baseline by at most
+          0.19, so the decode difference is measured and immaterial rather than hand-waved.
+        </p>
+        <h2>The same comparison on the target domain</h2>
+        <p class="prose">
+          On an in-domain English&rarr;Kashmiri benchmark scored by the geometric mean of BLEU and
+          chrF++, a <strong>fully finetuned 1B multilingual model only ties the 52.3M model
+          trained from scratch</strong>, while being roughly nineteen times larger.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">System</th><th scope="col">Score</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ours"><td>Ours &mdash; 52.3M from scratch</td><td>13.15</td></tr>
+              <tr><td>IndicTrans2-1B, full finetune, 2 epochs</td><td>13.04</td></tr>
+              <tr><td>IndicTrans2-1B, finetune, 1 epoch</td><td>11.44</td></tr>
+              <tr><td>IndicTrans2-1B, LoRA</td><td>8.00</td></tr>
+              <tr><td>IndicTrans2-1B, zero-shot</td><td>7.67</td></tr>
+              <tr><td>NLLB-600M, zero-shot</td><td>4.44</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">
+          The tempting conclusion &mdash; that finetuning fails to carry over &mdash; is wrong.
+          Finetuning moved this metric by <strong>70%</strong>, from 7.67 to 13.04. What it did
+          not move was FLORES, which stayed flat. The correct reading is narrower and more
+          useful: <strong>FLORES is not the verdict on a domain task</strong>.
+        </p>
+      </section>
+
+      <section id="nulls" class="section">
+        <p class="section__label"><span>06 &middot; What didn't work</span></p>
+        <h2>Four results that went the other way</h2>
+
+        <div class="callout">
+          <h3>Extra capacity alone bought nothing</h3>
+          <p class="prose">
+            Adding 12.6M parameters moved FLORES devtest En&rarr;Ks by
+            <strong>+0.009 chrF++</strong> &mdash; in domain, +1.00 &mdash; with identical mean
+            output length, ruling out a length artefact. The recipe moves the model; the
+            parameter count does not.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>Rebuilding the tokenizer made numeral fragmentation slightly worse</h3>
+          <p class="prose">
+            2.39 &rarr; 2.46 pieces per word. The 128 numeral lines in the corpus are 0.06% of it
+            &mdash; far too rare for SentencePiece to allocate pieces to. The lever is corpus
+            coverage, not the tokenizer. Predicted to work, measured, did not.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>I retracted my own headline stability finding</h3>
+          <p class="prose">
+            I had recorded a 5.8&nbsp;chrF++ seed spread and written it up as a training-stability
+            defect, with one seed stuck in a low basin. On the decontaminated corpus the band is
+            <strong>at most 0.44 chrF++ and the sign reverses</strong> &mdash; the supposedly bad
+            seed leads in four of five cells. The original finding was an artefact of the
+            contaminated corpus. <strong>Retracted</strong>, and recorded here rather than
+            quietly dropped.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>A gap I attributed to memorisation was difficulty</h3>
+          <p class="prose">
+            Strict and random test splits differ by roughly fourteen points, which looks like
+            memorisation. A control model that never saw the added data shows the same gap;
+            difference-in-differences is <strong>0.18 chrF++</strong>. It is corpus redundancy,
+            not leakage &mdash; which also softens a criticism I had been prepared to make of
+            someone else's published result.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>Two bugs that would have produced a wrong published finding</h3>
+          <p class="prose">
+            The decode path skipped a final normalisation layer &mdash; invisible under the
+            architecture in use, but it would have scored five experimental arms as noise. And the
+            checkpoint averager sorted filenames lexicographically, so &ldquo;the last five
+            checkpoints&rdquo; meant steps 38000, 4000, 40000, 6000, and 8000. Both were caught by
+            re-scoring an existing checkpoint and demanding byte-identical output.
+          </p>
+        </div>
+      </section>
+
+      <section id="limits" class="section">
+        <p class="section__label"><span>07 &middot; Limitations</span></p>
+        <h2>What these numbers do not support</h2>
+        <ul class="prose">
+          <li>
+            Comparisons are single-seed. Two runs bound the seed band at 0.44 chrF++, which is a
+            <strong>floor on the band, not a variance estimate</strong>.
+          </li>
+          <li>
+            Language-ID recall is 80.3% overall but 33.6% at one to four tokens, with a 26.0%
+            Urdu false-positive rate.
+          </li>
+          <li>
+            <strong>Baseline contamination is unresolved, not favourable.</strong> IndicTrans2
+            shares corpus provenance with my training data; Microsoft's and koshur-kouter's
+            training data are undisclosed; NLLB's held-out status is likely but unverified.
+          </li>
+          <li>
+            The dev set carries a permanent noise floor: about 15 of 1,000 pairs are called
+            misaligned by both LaBSE and LASER, left in place so historical numbers stay
+            comparable.
+          </li>
+          <li>
+            104 of 994 dev English sides (10.5%) appear verbatim in training, paired with
+            different Kashmiri. No exact dev pair is in training.
+          </li>
+          <li>Devanagari Kashmiri (<code>kas_Deva</code>) is deliberately out of scope.</li>
+          <li>
+            Code and checkpoints are not yet public. The repository requires a secrets sweep
+            before release.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="../js/nav.js"></script>
+  </body>
+</html>
