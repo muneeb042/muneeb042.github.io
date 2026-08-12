@@ -1,6 +1,10 @@
 # Visual brainstorming companion scratch files
 .superpowers/
 
+# Dev-only test tooling — never deployed
+node_modules/
+package-lock.json
+
 # OS
 Thumbs.db
 desktop.ini
