@@ -1,0 +1,11 @@
+@media print {
+  body { display: block; color: #000; background: #fff; font-size: 10.5pt; }
+  .rail, .skip, .chips { display: none; }
+  .page { padding: 0; max-width: none; }
+  a { color: #000; text-decoration: underline; }
+  .linkrow a::after { content: " (" attr(href) ")"; font-size: 8pt; color: #444; }
+  .section { break-inside: avoid-page; border-top: 1pt solid #000; }
+  .item, .callout, table { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .abstract { border-left: 2pt solid #000; }
+}
