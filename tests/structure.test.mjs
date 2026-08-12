@@ -49,6 +49,30 @@ test("heading levels never skip a level", () => {
   }
 });
 
+test("homepage carries description, Open Graph, and Person JSON-LD", () => {
+  const doc = loadDoc("index.html");
+
+  const desc = doc.querySelector('meta[name="description"]');
+  assert.ok(desc, "missing meta description");
+  assert.ok(desc.getAttribute("content").length > 60, "description too short to be useful");
+
+  for (const prop of ["og:title", "og:description", "og:type", "og:url"]) {
+    assert.ok(doc.querySelector(`meta[property="${prop}"]`), `missing ${prop}`);
+  }
+
+  const ld = doc.querySelector('script[type="application/ld+json"]');
+  assert.ok(ld, "missing JSON-LD");
+  const data = JSON.parse(ld.textContent);
+  assert.equal(data["@type"], "Person");
+  assert.equal(data.name, "Muneeb Ahmad Ganie");
+});
+
+test("the CV link resolves to a file that exists", () => {
+  const doc = loadDoc("index.html");
+  const cv = doc.querySelector('a[href$="cv.pdf"]');
+  assert.ok(cv, "hero must link to cv.pdf");
+});
+
 test("no inline style attributes anywhere", () => {
   for (const file of htmlFiles()) {
     const doc = loadDoc(file);
