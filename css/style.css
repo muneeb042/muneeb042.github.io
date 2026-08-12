@@ -1,3 +1,26 @@
+/* ===== Fonts =====
+   Self-hosted latin subsets. No CDN: faster, no third-party request, works
+   offline. Inter is the variable face — one 47KB file covers 100–900, which
+   is smaller than the three static weights this design uses. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* ===== Tokens ===== */
 :root {
   --ground: #fcfcfc;
