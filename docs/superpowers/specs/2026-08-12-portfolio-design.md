@@ -450,14 +450,27 @@ domain later is one `CNAME` file.
 
 ## 8. 🔴 Security — blocking for any repo release
 
-`E:\Translation\kasdata\Microsoftnmt.txt` contains **two Azure API keys in plaintext**, and the
-ledger records that a key was pasted into a chat transcript on 2026-07-24.
+The Translation ledger §6 flags `E:\Translation\kasdata\Microsoftnmt.txt` as holding **two Azure
+API keys in plaintext**, and records that a key was pasted into a chat transcript on 2026-07-24.
 
-The Translation repo is currently local-only and **must not be made public until the keys are
-rotated and the repo is swept for secrets** — including git history, not just the working tree.
+**Verified 2026-08-12 — the file no longer exists and the repo is clean:**
 
-This is why the site links to a write-up rather than a repo at launch. It is a real credential
-exposure and is worth acting on independently of this project.
+| Check | Result |
+|---|---|
+| `kasdata\` or `Microsoftnmt.txt` anywhere on `E:\` | not found |
+| Ever tracked in git | never — the repo went under git 2026-07-25, one day after the exposure |
+| 32-hex literals in `.py/.sh/.slurm/.yaml/.env/.ps1` across the repo | zero |
+| How `microsoft_pipeline` obtains the key | `os.environ.get("AZURE_TRANSLATOR_KEY")` |
+
+**The secret sweep is therefore satisfied**, and it no longer blocks publishing the Translation
+repo. The ledger's §6 wording is stale on this point.
+
+**Rotation is still outstanding and is a separate matter.** Deleting a file does not un-expose a
+key that was disclosed in a transcript. If the exposed key is still the live value of
+`AZURE_TRANSLATOR_KEY`, it should be rotated in the Azure portal regardless of what is on disk.
+
+The site still links to a write-up rather than a repo at launch, but now only because the repo
+has not been published, not because it is unsafe to publish.
 
 ---
 
