@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Low-Resource NMT for Kashmiri &mdash; Muneeb Ahmad Ganie</title>
+    <meta
+      name="description"
+      content="A from-scratch English-Kashmiri translation system, and the discovery that 72% of the FLORES-200 Kashmiri test set is contaminated by the public corpora everyone trains on."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://muneeb042.github.io/projects/kashmiri-nmt.html" />
+    <meta property="og:title" content="Low-Resource NMT for Kashmiri" />
+    <meta
+      property="og:description"
+      content="72% of the FLORES-200 Kashmiri test set is contaminated, and exact-hash guards return zero."
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="writeup">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="rail" aria-label="Sections">
+      <p class="rail__back"><a href="../index.html">&larr; Index</a></p>
+      <a class="rail__link rail__link--current" href="#why">01 Why Kashmiri</a>
+      <a class="rail__link" href="#contamination">02 Contamination</a>
+      <a class="rail__link" href="#corpus">03 Corpus</a>
+      <a class="rail__link" href="#model">04 Model</a>
+      <a class="rail__link" href="#results">05 Results</a>
+      <a class="rail__link" href="#nulls">06 What didn't work</a>
+      <a class="rail__link" href="#limits">07 Limitations</a>
+    </nav>
+
+    <main class="page" id="main">
+      <p class="writeup__kicker">Project &middot; Independent research &middot; 2026</p>
+      <h1>Low-Resource Neural Machine Translation for Kashmiri</h1>
+      <p class="abstract">
+        A 52.3M-parameter Transformer trained from scratch on a 10.75&nbsp;GiB slice of a shared
+        H100 matches NLLB-600M translating into Kashmiri, at roughly a twelfth of the
+        parameters &mdash; and lags it clearly in the other direction. Getting a trustworthy
+        number at all required first discovering that
+        <strong>72% of the standard FLORES-200 Kashmiri test set is contaminated</strong> by the
+        public corpora everyone trains on, and that exact-hash leakage guards return zero
+        against it.
+      </p>
+
+      <section id="why" class="section">
+        <p class="section__label"><span>01 &middot; Why Kashmiri</span></p>
+        <h2>The text exists. Machines cannot read it.</h2>
+        <p class="prose">
+          Kashmiri is usually described as low-resource in the sense that little text exists.
+          That is not quite right, and the difference matters for what you build. Decades of
+          Kashmiri publishing &mdash; books, newspapers, roughly forty-five years of
+          <em>Anhaar</em> &mdash; sit in InPage, a typesetting system that encodes glyphs in the
+          Unicode <strong>Private Use Area</strong>. Every character extracts as U+F000&ndash;F0FF.
+          The corpus is not missing; it is unreadable to every tool that would consume it.
+        </p>
+        <p class="prose">
+          What does get collected is often mislabelled. AI4Bharat's Sangraha is a flagship Indic
+          corpus, and I found its <code>verified/kas</code> split is
+          <strong>0.3% Kashmiri</strong> across 297 documents &mdash; the rest is Persian, Hindi,
+          Romanized Bollywood lyrics, and English web copy. I am a native Kashmiri speaker, which
+          is the only reason that was quick to establish rather than a research project of its
+          own.
+        </p>
+      </section>
+
+      <section id="contamination" class="section">
+        <p class="section__label"><span>02 &middot; Contamination</span></p>
+        <h2>72% of the FLORES-200 Kashmiri test set is already in the training pool</h2>
+        <p class="prose">
+          <strong>729 of 1,012 FLORES-200 <code>kas_Arab</code> devtest segments have a twin in a
+          corpus built from BPCC and NLLB</strong> &mdash; 722 of 997 on the dev split. These are
+          the same sentences, differing by a stripped trailing period or a single diacritic.
+        </p>
+        <p class="prose">
+          <strong>Exact-hash leakage guards return zero against this.</strong> A hash list is
+          defeated entirely by one missing full stop; the overlap only becomes visible under
+          punctuation-and-case normalisation. My own guard had been passing cleanly for weeks.
+        </p>
+        <p class="prose">
+          Removing the contaminated material costs <strong>0.74% of the training corpus</strong>
+          &mdash; 1,458 pairs. Every removal is logged with its row, side, match kind, score, and
+          the FLORES line it matched. Decontaminating the <em>test</em> set was the wrong remedy:
+          at 72% exposure it would have left roughly 283 usable segments.
+        </p>
+        <p class="prose">
+          Two things keep this from being a self-serving finding. FLORES+ does not fix it &mdash;
+          its <code>kas_Arab</code> is byte-identical to FLORES-200 across all 1,012 rows. And
+          <strong>baseline exposure is unresolved in both directions</strong>, not favourable to
+          me: IndicTrans2 is built by the same group that authors BPCC, Microsoft's training data
+          is undisclosed, and NLLB's held-out status is likely but unverified. I cannot claim my
+          baselines are clean, so I do not.
+        </p>
+      </section>
+
+      <section id="corpus" class="section">
+        <p class="section__label"><span>03 &middot; Corpus</span></p>
+        <h2>212,424 pairs, and a filter that was quietly discarding good ones</h2>
+        <p class="prose">
+          The final decontaminated corpus is <strong>212,424 training pairs and 969 dev
+          pairs</strong>, assembled from eight heterogeneous sources through a pipeline of
+          normalisation, length filtering, language identification, exact cross-source
+          deduplication, near-duplicate detection, and a leakage guard, with LaBSE and LASER
+          alignment scores retained as metadata.
+        </p>
+        <p class="prose">
+          The language-ID stage looked like it worked. It was discarding roughly
+          <strong>23,000 genuine pairs</strong>. The cause was not a bug in the matching code but
+          a flaw in the heuristic itself: <code>is_kashmiri</code> keyed on marker
+          <em>diacritics</em>, and Kashmiri is very commonly written without them. Text that was
+          unambiguously Kashmiri failed to be recognised as Kashmiri. Replacing the test with a
+          diacritic-independent function-word lexicon raised recall to
+          <strong>80.3%</strong> (95% CI 79.5&ndash;81.5).
+        </p>
+        <p class="prose">
+          That figure should never be quoted bare. Recall is almost entirely a function of
+          sentence length &mdash; it falls to <strong>33.6% at one to four tokens</strong>. And
+          keeping shared function words such as <span lang="ks">&#1705;&#1740;&#1575;</span> and
+          <span lang="ks">&#1705;&#1585;</span>, on a native-speaker judgement, carries a measured
+          <strong>26.0% Urdu false-positive rate</strong>. Both are prices I chose to pay, and
+          both belong next to the headline number.
+        </p>
+      </section>
+
+      <section id="model" class="section">
+        <p class="section__label"><span>04 &middot; Model</span></p>
+        <h2>Model</h2>
+      </section>
+
+      <section id="results" class="section">
+        <p class="section__label"><span>05 &middot; Results</span></p>
+        <h2>Results</h2>
+      </section>
+
+      <section id="nulls" class="section">
+        <p class="section__label"><span>06 &middot; What didn't work</span></p>
+        <h2>What didn't work</h2>
+      </section>
+
+      <section id="limits" class="section">
+        <p class="section__label"><span>07 &middot; Limitations</span></p>
+        <h2>Limitations</h2>
+      </section>
+    </main>
+
+    <script type="module" src="../js/nav.js"></script>
+  </body>
+</html>

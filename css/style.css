@@ -202,6 +202,71 @@ h1 {
 /* ===== Contribution note ===== */
 .note { font-size: 12.5px; color: var(--muted); font-style: italic; margin: 4px 0 0; }
 
+/* ===== Write-up ===== */
+/* Deliberately NOT .rail__id — that class is hidden at the mobile breakpoint,
+   and the back-to-index link must survive there. */
+.rail__back { margin: 0 0 24px; }
+.rail__back a { color: var(--cobalt); text-decoration: none; }
+
+.writeup__kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+.writeup h1 { font-size: 33px; letter-spacing: -0.035em; line-height: 1.1; max-width: 18em; }
+.abstract {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #2c2c2c;
+  max-width: var(--measure);
+  margin: 0 0 16px;
+  border-left: 2px solid var(--cobalt);
+  padding-left: 16px;
+}
+.abstract strong { font-weight: 600; color: var(--ink); }
+.writeup .section h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.prose { font-size: 14px; line-height: 1.72; color: #333; max-width: var(--measure); margin: 0 0 13px; }
+.prose strong { font-weight: 600; color: var(--ink); }
+
+.spec { display: grid; grid-template-columns: 158px 1fr; gap: 5px 20px; font-size: 13px; margin: 14px 0; max-width: var(--measure); }
+.spec dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-top: 3px;
+  text-transform: uppercase;
+}
+.spec dd { margin: 0; color: #333; }
+
+.tablewrap { overflow-x: auto; margin: 12px 0 8px; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 34em; }
+th {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  text-align: left;
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--hairline); font-variant-numeric: tabular-nums; }
+tr.ours td { font-weight: 600; }
+caption { text-align: left; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+
+.callout { border-left: 2px solid var(--hairline); padding-left: 16px; margin: 14px 0; }
+.callout h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+
 /* ===== Responsive: rail becomes a top bar ===== */
 @media (max-width: 899px) {
   body { grid-template-columns: 1fr; }
@@ -222,6 +287,10 @@ h1 {
   .rail__link { padding: 14px 0; white-space: nowrap; }
   .page { padding: 28px 20px 56px; }
   h1 { font-size: 32px; }
+  .rail__back { margin: 0; white-space: nowrap; }
+  .spec { grid-template-columns: 1fr; gap: 2px 0; }
+  .spec dd { margin-bottom: 10px; }
+  .writeup h1 { font-size: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
