@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDoc, readHtml } from "./lib/dom.mjs";
 
-test("research section holds exactly two items", () => {
+test("research section holds exactly three items", () => {
   const doc = loadDoc("index.html");
   const items = doc.querySelectorAll("#research .item");
-  assert.equal(items.length, 2);
+  assert.equal(items.length, 3);
 });
 
 test("MedSPOT entry carries venue badge, arXiv link, and project site", () => {
@@ -36,4 +36,14 @@ test("token compression is badged in progress and cites no numbers", () => {
     /\d+\.\d+\s*(chrF|BLEU|%)/i,
     "in-progress work must not cite results (spec §5.3)",
   );
+});
+
+test("work under review stays unidentifiable: no venue, authors, or numbers", () => {
+  const doc = loadDoc("index.html");
+  const items = [...doc.querySelectorAll("#research .item")];
+  const g = items.find((i) => /GUI Agents/i.test(i.textContent));
+  assert.ok(g, "missing the GUI grounding entry");
+  assert.ok(g.querySelector(".badge--wip"), "must carry the in-progress badge");
+  assert.doesNotMatch(g.textContent, /CVPR|ICCV|NeurIPS|under review|\d+(\.\d+)?\s*%/i, "must not name a venue or cite results");
+  assert.equal(g.querySelectorAll("a").length, 0, "must not link to code, papers, or models");
 });

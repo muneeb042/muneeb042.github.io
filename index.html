@@ -6,14 +6,14 @@
     <title>Muneeb Ahmad Ganie &mdash; Multimodal AI</title>
     <meta
       name="description"
-      content="Muneeb Ahmad Ganie — M.Tech CSE at NIT Srinagar working on multimodal AI: how vision-language models ground, read, and reason over real interfaces and documents. Seeking a PhD position for Fall 2027."
+      content="Muneeb Ahmad Ganie — M.Tech CSE at NIT Srinagar working on multimodal AI: GUI grounding for vision-language models and efficient document understanding. Seeking a PhD position for Fall 2027."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://muneeb042.github.io/" />
     <meta property="og:title" content="Muneeb Ahmad Ganie — Multimodal AI" />
     <meta
       property="og:description"
-      content="M.Tech CSE at NIT Srinagar working on multimodal AI. ECCV 2026 co-author. Seeking a PhD position for Fall 2027."
+      content="M.Tech CSE at NIT Srinagar working on multimodal AI: GUI grounding and efficient document understanding. ECCV 2026 co-author. Seeking a PhD position for Fall 2027."
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/print.css" media="print" />
@@ -35,6 +35,7 @@
         "knowsAbout": [
           "Multimodal AI",
           "Vision-Language Models",
+          "GUI Grounding",
           "Document Understanding",
           "Low-Resource Machine Translation"
         ],
@@ -56,10 +57,10 @@
             benchmark images.
           </p>
           <p>
-            My current research asks whether document-understanding VLMs can be made
-            substantially cheaper without destroying the relational reasoning those tasks depend
-            on. Previously I co-authored a clinical GUI grounding benchmark at ECCV 2026, and I
-            have built a translation system for Kashmiri from scratch.
+            My current work spans GUI grounding for vision&ndash;language models and efficient
+            visual processing for document understanding. I co-authored a clinical GUI grounding
+            benchmark at ECCV 2026, and I have built a translation system for Kashmiri from
+            scratch.
           </p>
           <p>
             I am looking for a <strong>PhD position starting Fall 2027</strong> and am happy to
@@ -120,22 +121,40 @@
 
         <article class="item">
           <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">VLM</span>
-            <span class="thumb__cap">visual token<br />compression</span>
+            <span class="thumb__big">GUI</span>
+            <span class="thumb__cap">interface<br />grounding</span>
           </div>
           <div class="item__body">
-            <h3 class="item__title">Token Compression for Document-Understanding VLMs</h3>
-            <p class="item__meta"><strong>Muneeb Ahmad Ganie</strong> (sole author)</p>
+            <h3 class="item__title">Visual Grounding for GUI Agents</h3>
+            <p class="item__meta">Ongoing research</p>
             <p class="item__venue">
-              <em>M.Tech research, 2026&ndash;</em>
+              <em>2026&ndash;</em>
               <span class="badge badge--wip">In progress</span>
             </p>
             <p class="item__summary">
-              Running large multimodal models over documents and tables is expensive, and the
-              obvious fixes &mdash; dropping or pooling visual tokens &mdash; remove exactly the
-              spatial relationships that table and form reasoning depend on. A survey of the field
-              paired with a controlled study testing whether the proposed direction survives that
-              trade-off.
+              Agents that operate software have to find the right element on the screen before
+              they can act on it. This work looks at how vision&ndash;language models locate
+              interface elements, and how to make that more reliable.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="thumb" aria-hidden="true">
+            <span class="thumb__big">DOC</span>
+            <span class="thumb__cap">efficient document<br />understanding</span>
+          </div>
+          <div class="item__body">
+            <h3 class="item__title">Token Compression for Document-Understanding VLMs</h3>
+            <p class="item__meta">M.Tech research</p>
+            <p class="item__venue">
+              <em>2026&ndash;</em>
+              <span class="badge badge--wip">In progress</span>
+            </p>
+            <p class="item__summary">
+              Vision&ndash;language models spend most of their compute on visual tokens, and
+              documents produce a great many of them. This work studies how to reduce that cost
+              while keeping the layout and structure that document reasoning relies on.
             </p>
           </div>
         </article>
@@ -169,19 +188,19 @@
 
         <article class="item">
           <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">GPT</span>
-            <span class="thumb__cap">from first<br />principles</span>
+            <span class="thumb__big">VLM</span>
+            <span class="thumb__cap">surgical scene<br />descriptions</span>
           </div>
           <div class="item__body">
-            <h3 class="item__title">Autoregressive Transformer from First Principles</h3>
-            <p class="item__meta">Foundations &middot; PyTorch, no high-level LLM libraries</p>
-            <p class="item__venue"><em>2025</em></p>
+            <h3 class="item__title">Structured Surgical Scene Descriptions with Vision&ndash;Language Models</h3>
+            <p class="item__meta">Prompt design &middot; Qwen VLM &middot; schema-validated output</p>
+            <p class="item__venue"><em>2026</em></p>
             <p class="item__summary">
-              A byte-pair-encoding tokenizer, causal self-attention, and the complete pretraining
-              and evaluation loop written from scratch; then GPT-2 weight loading, architectural
-              surgery for downstream classification, and instruction finetuning to study
-              behaviour under distribution shift. Built to understand the machinery, not to
-              advance it.
+              A pipeline that turns an endoscopic frame and its segmentation mask into a
+              structured description of the surgical instruments in view &mdash; what each tool
+              is, where it is, what it touches, and what it is doing. There is no training: the
+              work is in building the right prompt for a general-purpose VLM, anchoring its
+              answers to mask regions, and mechanically validating every output against a schema.
             </p>
           </div>
         </article>
