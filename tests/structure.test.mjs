@@ -2,22 +2,29 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDoc, htmlFiles } from "./lib/dom.mjs";
 
-const HOME_SECTIONS = ["index", "research", "projects", "experience", "contact"];
+const HOME_SECTIONS = ["index", "research", "projects", "experience"];
 
-test("homepage has all five sections in order", () => {
+test("homepage has all four sections in order", () => {
   const doc = loadDoc("index.html");
   const ids = [...doc.querySelectorAll("main section")].map((s) => s.id);
   assert.deepEqual(ids, HOME_SECTIONS);
 });
 
-test("every rail link points at a section that exists", () => {
+test("homepage is a single page: no section rail, header carries the profile links", () => {
   const doc = loadDoc("index.html");
-  const links = [...doc.querySelectorAll(".rail__link")];
-  assert.equal(links.length, HOME_SECTIONS.length, "rail must have one link per section");
-  for (const link of links) {
-    const href = link.getAttribute("href");
-    assert.ok(href?.startsWith("#"), `rail link href must be a fragment, got ${href}`);
-    assert.ok(doc.getElementById(href.slice(1)), `rail link ${href} has no matching section`);
+  assert.equal(doc.querySelectorAll(".rail").length, 0, "homepage follows the single-sheet layout");
+  const links = doc.querySelector("#index .linkrow");
+  assert.ok(links, "header needs the Email / CV / GitHub row");
+  for (const href of ["mailto:", "cv.pdf", "github.com/muneeb042"]) {
+    assert.ok(links.querySelector(`a[href*="${href}"]`), `header links missing ${href}`);
+  }
+});
+
+test("every research and project entry has a thumbnail slot beside its text", () => {
+  const doc = loadDoc("index.html");
+  for (const item of doc.querySelectorAll("#research .item, #projects .item")) {
+    assert.ok(item.querySelector(".thumb"), "entry missing its thumbnail");
+    assert.ok(item.querySelector(".item__body"), "entry missing its text column");
   }
 });
 

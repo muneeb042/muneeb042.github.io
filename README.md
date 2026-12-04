@@ -10,7 +10,7 @@ Content is written directly in the HTML. There is no data file and no template s
 
 | To change | Edit |
 |---|---|
-| Hero, links, contact | `index.html`, sections `#index` and `#contact` |
+| Header: bio, links, portrait | `index.html`, section `#index` |
 | Papers | `index.html`, section `#research` |
 | Projects, experience | `index.html`, sections `#projects` and `#experience` |
 | The Kashmiri write-up | `projects/kashmiri-nmt.html` |
@@ -18,16 +18,21 @@ Content is written directly in the HTML. There is no data file and no template s
 
 ### Adding a paper
 
-Copy an existing `<article class="item">` block inside `#research` and edit it. The pieces:
+Copy an existing `<article class="item">` block inside `#research` and edit it. The homepage
+follows the structure of [jonbarron.info](https://jonbarron.info/): a thumbnail on the left and the
+text on the right. The pieces:
 
-- `<p class="badge">` — venue and status. Add `badge--wip` for unpublished work.
-- `<h3 class="item__title">` — the title.
-- `<p class="item__meta">` — full author list. Wrap your own name in `<strong>`.
-- `<p class="item__summary">` — one paragraph a non-specialist can follow.
-- `<ul class="chips">` — links out.
-- `<p class="note">` — your specific contribution on multi-author work.
+- `<div class="thumb">` is the thumbnail. It is a text tile for now. To use an image, replace it with
+  `<img class="thumb" src="assets/img/NAME.png" alt="" width="160" height="120" />`.
+- `<h3 class="item__title">` is the title, linked to the paper or project page.
+- `<p class="item__meta">` is the full author list. Wrap your own name in `<strong>`.
+- `<p class="item__venue">` holds the venue and year in `<em>`. Add `<span class="badge badge--wip">` for unpublished work.
+- `<p class="item__links">` holds the links out, separated by ` / `.
+- `<p class="item__summary">` is one paragraph a non-specialist can follow.
+- `<p class="note">` states your specific contribution on multi-author work.
 
-Then bump the count in that section's `<p class="section__label">`.
+Add `item--highlight` to the article to give it the tinted background, as with the entries you
+would point to first. The portrait slot in `#index` has a comment explaining how to swap in a photo.
 
 ## Testing
 
