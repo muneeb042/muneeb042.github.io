@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDoc, readHtml } from "./lib/dom.mjs";
 
-test("research section holds exactly two items", () => {
+test("research section holds exactly three items", () => {
   const doc = loadDoc("index.html");
   const items = doc.querySelectorAll("#research .item");
-  assert.equal(items.length, 2);
+  assert.equal(items.length, 3);
 });
 
 test("MedSPOT entry carries venue badge, arXiv link, and project site", () => {
