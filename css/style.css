@@ -51,6 +51,10 @@ body {
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.65;
+}
+
+/* The write-up keeps its section rail; the homepage is a single centred sheet. */
+body.writeup {
   display: grid;
   grid-template-columns: var(--rail-w) 1fr;
 }
@@ -225,6 +229,117 @@ h1 {
 /* ===== Contribution note ===== */
 .note { font-size: 12.5px; color: var(--muted); font-style: italic; margin: 4px 0 0; }
 
+/* ===== Homepage: single centred sheet (structure after jonbarron.info) ===== */
+.sheet { max-width: 50rem; margin: 0 auto; padding: 44px 24px 40px; }
+.sheet a { color: var(--cobalt); text-decoration: none; }
+.sheet a:hover { text-decoration: underline; text-decoration-color: var(--cobalt-tint); text-underline-offset: 3px; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 36px;
+  align-items: center;
+}
+.intro h1 { text-align: center; margin-bottom: 18px; }
+.intro p { margin: 0 0 12px; }
+.intro strong { font-weight: 600; }
+.intro .linkrow {
+  display: block;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  margin-top: 18px;
+}
+.intro .linkrow a { font-weight: 500; font-size: 12px; border-bottom: none; padding: 0; }
+
+.portrait {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--cobalt);
+  background: var(--ground);
+}
+
+.sheet .section h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.section__intro { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+
+.sheet .item {
+  grid-template-columns: 160px 1fr;
+  gap: 22px;
+  padding: 18px 12px;
+  align-items: center;
+}
+.sheet .item--plain { grid-template-columns: 1fr; padding: 12px; }
+.item__body, .intro__text { min-width: 0; }
+.item--highlight { background: #f3f5ff; }
+.item__title a { color: var(--ink); }
+.item__title a:hover { color: var(--cobalt); }
+.item__meta, .item__venue, .item__links { margin: 0 0 3px; }
+.item__venue { font-size: 12.5px; color: var(--muted); }
+.item__venue em { color: var(--ink); }
+.item__venue .badge { margin: 0 0 0 8px; vertical-align: 1px; }
+.item__links { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin: 4px 0 8px; }
+.item--plain .item__meta em { color: var(--muted); font-style: normal; font-family: var(--mono); font-size: 11px; }
+
+.thumb {
+  width: 160px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--ink);
+  background: var(--ground);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.thumb__big {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--cobalt);
+}
+.thumb__cap {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+img.thumb { padding: 0; object-fit: cover; }
+
+.credit {
+  margin-top: 40px;
+  font-size: 11.5px;
+  color: var(--faint);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .sheet { padding: 28px 16px 32px; }
+  .intro { grid-template-columns: 1fr; gap: 20px; }
+  .portrait { width: 140px; height: 140px; font-size: 22px; margin: 0 auto; grid-row: 1; }
+  .sheet .item { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px 8px; align-items: start; }
+  .thumb { width: 96px; padding: 6px 8px; }
+  .thumb__big { font-size: 22px; }
+  .thumb__cap { font-size: 8px; }
+}
+
 /* ===== Write-up ===== */
 /* Deliberately NOT .rail__id — that class is hidden at the mobile breakpoint,
    and the back-to-index link must survive there. */
@@ -292,7 +407,7 @@ caption { text-align: left; font-size: 12.5px; color: var(--muted); margin-botto
 
 /* ===== Responsive: rail becomes a top bar ===== */
 @media (max-width: 899px) {
-  body { grid-template-columns: 1fr; }
+  body.writeup { grid-template-columns: 1fr; }
   .rail {
     border-right: none;
     border-bottom: 1px solid var(--ink);
