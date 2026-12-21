@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadDoc, htmlFiles } from "./lib/dom.mjs";
+import { loadDoc, htmlFiles, ROOT } from "./lib/dom.mjs";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const HOME_SECTIONS = ["index", "research", "projects", "experience"];
 
@@ -89,4 +91,12 @@ test("no inline style attributes anywhere", () => {
       `${file}: inline styles belong in css/style.css`,
     );
   }
+});
+
+test("on phones, entries without a thumbnail keep a single full-width column", () => {
+  const css = readFileSync(join(ROOT, "css/style.css"), "utf8");
+  const mobile = css.slice(css.indexOf("@media (max-width: 640px)"));
+  const block = mobile.slice(0, mobile.indexOf("\n}\n"));
+  assert.match(block, /\.sheet \.item--plain\s*\{[^}]*grid-template-columns:\s*1fr/, "mobile .item rule would squeeze plain entries into the 96px column");
+  assert.ok(block.indexOf(".sheet .item--plain") > block.indexOf(".sheet .item {"), "plain rule must come after the generic mobile .item rule");
 });
