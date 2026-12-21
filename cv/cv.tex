@@ -1,0 +1,116 @@
+% CV source. Build: cd cv && latexmk -pdf cv.tex && cp cv.pdf ../cv.pdf
+% Numbers about the Kashmiri project follow the Translation research ledger; see README.md.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.6in,right=0.6in,top=0.5in,bottom=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{needspace}
+\definecolor{linkblue}{RGB}{0,0,200}
+\hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\newcommand{\entry}[4]{\needspace{4\baselineskip}\textbf{#1}\hfill #2\\ #3\hfill\textit{#4}\par}
+\newcommand{\head}[2]{\needspace{3\baselineskip}\textbf{#1}\hfill #2\par}
+\newcommand{\lk}[2]{\href{#1}{[#2]}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\textbf{MUNEEB AHMAD GANIE}}\\[3pt]
++91 7006416715 $\diamond$ \href{mailto:muneebmushtaq042@gmail.com}{Email} $\diamond$
+\href{https://muneeb042.github.io/}{Website} $\diamond$
+\href{https://github.com/muneeb042}{GitHub} $\diamond$
+\href{https://www.linkedin.com/in/muneebahmad-ganie}{LinkedIn}
+\end{center}
+
+\section{Education}
+\textbf{National Institute of Technology Srinagar}, M.Tech CSE \textbf{GPA 9.25}\hfill Aug 2025 -- 2027\\
+\textbf{Jadavpur University}, B.E. Computer Science and Engineering \textbf{GPA 8.0}\hfill 2019 -- 2023
+
+\section{Experience}
+\entry{Graduate Research Assistant}{Dec 2025 -- Present}{GAASH Lab, NIT Srinagar}{Multimodal AI}
+\begin{itemize}
+\item Co-authored \textbf{MedSPOT (ECCV 2026)}: curated two-thirds of the benchmark videos and designed its sequential evaluation protocol, metrics, and six-class failure taxonomy.
+\item Train \textbf{attention-based GUI grounding models} on single H100 MIG slices of the university SLURM cluster, using resumable chained jobs.
+\item Traced a grounding model layer by layer across \textbf{six benchmarks} to explain where its misses come from, and tested the fixes the analysis suggested; built a shared evaluation harness so every model is scored through one code path.
+\end{itemize}
+
+\entry{Research Intern}{Dec 2025 -- Feb 2026}{IIT Roorkee, supervised by Dr.\ Abdul Saleem Mir (Dept.\ of Electrical Engineering)}{}
+\begin{itemize}
+\item Built a pipeline that turns a laparoscopic frame and its unlabelled segmentation mask into a \textbf{structured, schema-validated description} of each surgical instrument: tool type, pose, tissue contact, and action, using a Qwen vision--language model with no training.
+\item Split masks into connected candidate regions measured only inside the visible aperture, filtered mask noise, and had the model name tools against numbered regions; every cluster output validated against the schema.
+\end{itemize}
+
+\entry{Teaching Assistant}{Sep 2025 -- Present}{National Institute of Technology Srinagar}{Part-time}
+\begin{itemize}
+\item \textbf{Python Programming Lab} (Dr.\ Sparsh Sharma): debugging, problem solving, and core programming concepts in hands-on lab sessions.
+\item \textbf{Computer Networks Lab} (Dr.\ Mohammad Ahsan Chishti): socket programming, TCP/IP, packet analysis, and troubleshooting.
+\end{itemize}
+
+\entry{Coding Expert for AI Training}{Jan 2024 -- Sep 2025}{Scale Labs: Outlier}{Remote}
+\begin{itemize}
+\item Wrote and ranked responses for \textbf{reinforcement learning from human feedback} on code generation.
+\item Designed prompt sets and evaluation rubrics testing comprehension, answer quality, and whether generated code ran, across Python, Java, and C++.
+\end{itemize}
+
+\section{Research}
+\head{MedSPOT: A Workflow-Aware Sequential Grounding Benchmark for Clinical GUI}{Nov 2025 -- May 2026}
+\textit{R.\ Shakeel, A.\ R.\ Mohammad Ali, \textbf{M.\ Mushtaq}, T.\ J.\ Saleem, T.\ Ashraf}\hfill \textbf{ECCV 2026} (Poster) \lk{https://arxiv.org/abs/2603.19993}{arXiv}\par
+\begin{itemize}
+\item \textbf{216 task-driven workflows, 597 annotated keyframes, 10 clinical software platforms}; tasks run up to ten dependent steps.
+\item Evaluation halts at the first error (Step Hit Rate, Step-1 Accuracy, Weighted Prefix Score, Task Completion Accuracy); \textbf{16 MLLMs} evaluated, showing that accuracy that looks acceptable on single clicks degrades sharply over dependent steps.
+\end{itemize}
+
+\head{Teaching GUI Agents to Use Medical Imaging Software}{May 2026 -- Nov 2026}
+\begin{itemize}
+\item Building click-target data for medical imaging programs with an automatic labelling process that keeps a label only when several independent checks agree, and small grounding models trained on a single GPU. Early results favour targeted medical data over much more general data or a bigger model.
+\end{itemize}
+
+\head{Recursive Self-Improvement for Computer-Use Agents}{Dec 2026 -- Present}
+\begin{itemize}
+\item Studying whether a loop in which a model proposes, tests, and absorbs changes to itself can make a computer-use agent click more accurately, and whether the gains come from seeing the screen better.
+\end{itemize}
+
+\head{Token Compression for Document-Understanding VLMs}{M.Tech research, Jun 2026 -- Present}
+\begin{itemize}
+\item Studying how to cut the visual-token cost of vision--language models on documents and tables while keeping the layout and structure that document reasoning depends on.
+\end{itemize}
+
+\section{Projects}
+\head{Low-Resource Neural Machine Translation for Kashmiri (English$\leftrightarrow$Kashmiri) \lk{https://muneeb042.github.io/projects/kashmiri-nmt.html}{Write-up}}{2026}
+\begin{itemize}
+\item Trained a \textbf{52.3M-parameter encoder--decoder Transformer from scratch} in PyTorch (joint 16k SentencePiece vocabulary, tied embeddings, direction tags, bf16) on a 10.75\,GiB slice of a shared H100.
+\item Built a \textbf{212,424-pair parallel corpus} from 8 sources with a Kashmiri language-ID filter (80.3\% recall overall, 33.6\% on 1--4 token sentences), near-duplicate detection, and LaBSE/LASER alignment scores.
+\item On FLORES-200 devtest (chrF++): \textbf{parity with NLLB-600M into Kashmiri} (31.87 vs 31.06) at about a twelfth of the size, and \textbf{7.65 behind out of Kashmiri} (45.87 vs 53.52); all baselines (NLLB, IndicTrans2, Microsoft Translator, a Gemma-3 system) scored through one pipeline.
+\item A seven-arm, capacity-matched architecture study showed that at this data scale only Pre-LN moved the score beyond seed noise, and that in-domain dev ranking runs opposite to both external tests.
+\item Found that 72\% of the FLORES-200 Kashmiri devtest has near-duplicates in public training corpora, invisible to exact-hash checks; removed them at a cost of 0.74\% of the training data.
+\end{itemize}
+
+\head{Why GUI Grounding Models Miss: A Failure Analysis}{2026}
+\begin{itemize}
+\item Followed a GUI grounding model through its layers on six benchmarks (about 13,000 samples) and sorted every miss by what went wrong; most come from targets too small to resolve, a correct guess overridden later in the network, and small targets on crowded high-resolution screens.
+\end{itemize}
+
+\head{Skull Stripping on Brain MRI Slices \lk{https://github.com/muneeb042/Skull-Stripping}{GitHub}}{2025}
+\begin{itemize}
+\item From a raw BrainWeb volume to skull-stripped slices; region growing and boundary masking failed on most slices, so the final method thresholds each slice and scans every row from both sides to cut the skull.
+\end{itemize}
+
+\section{Courses and Certifications}
+\textbf{Coursework:} Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Data Structures and Algorithms, Design and Analysis of Algorithms, Database Management Systems, Operating Systems, Computer Networks, Computer Organization and Architecture, Compiler Design, Theoretical Computer Science, Discrete Mathematics, Computer Graphics \lk{https://drive.google.com/file/d/12jjqg7ZQrOwiZ1J7ilb57EhuwDZDo2Vd/view?usp=drive_link}{Transcripts}\\
+Machine Learning Specialization \lk{https://www.coursera.org/account/accomplishments/specialization/0KN6JPD1EGZ0}{DeepLearning.AI} \quad
+Deep Learning Specialization \lk{https://www.coursera.org/account/accomplishments/specialization/8LKCFYT7NIJC}{DeepLearning.AI}
+
+\section{Skills}
+\textbf{Languages:} Python, C/C++, Java\\
+\textbf{ML:} PyTorch, Hugging Face Transformers, NumPy, Pandas, scikit-learn, OpenCV, Matplotlib, TensorFlow, Keras\\
+\textbf{Tools:} Linux, Git, SLURM and HPC clusters, LaTeX, Google Colab
+
+\end{document}

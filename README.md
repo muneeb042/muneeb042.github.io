@@ -60,6 +60,17 @@ Three rules worth knowing before you edit:
 - Quoting **80.3%** langID recall requires both caveats (`33.6`, `26.0`) on the page.
 - The MedSPOT entry must render the full five-author list.
 
+## The CV
+
+`cv.pdf` is built from `cv/cv.tex` (LaTeX, MiKTeX locally). Edit the source, then:
+
+```bash
+cd cv && pdflatex cv.tex && cp cv.pdf ../cv.pdf
+```
+
+Keep it in step with the homepage. Numbers about the Kashmiri project follow the same ledger as the
+site (see "The claims guard" above): never state parity without the Ks->En figure beside it.
+
 ## Deploying
 
 Push to `main`. GitHub Pages serves the repository root; the site is live in about 30 seconds.

@@ -9,3 +9,12 @@ package-lock.json
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# CV build outputs (the compiled CV is copied to /cv.pdf)
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
+cv/cv.pdf
