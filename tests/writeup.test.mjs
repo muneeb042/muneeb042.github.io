@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { loadDoc, readHtml } from "./lib/dom.mjs";
 
 const PAGE = "projects/kashmiri-nmt.html";
-const SECTIONS = ["why", "contamination", "corpus", "model", "results", "nulls", "limits"];
+const SECTIONS = ["why", "corpus", "model", "results", "study", "contamination", "nulls", "limits"];
 
-test("write-up has all seven sections in order", () => {
+test("write-up has all eight sections in order", () => {
   const doc = loadDoc(PAGE);
   const ids = [...doc.querySelectorAll("main section")].map((s) => s.id);
   assert.deepEqual(ids, SECTIONS);
@@ -82,4 +82,19 @@ test("corpus section corrects the diacritic framing and carries both caveats", (
     /Unicode diacritic-matching defect/i,
     "the CV's framing is wrong; it was a heuristic design flaw (spec §5.4/03)",
   );
+});
+
+test("architecture study states the one large effect and shows its figure", () => {
+  const doc = loadDoc(PAGE);
+  const s = doc.getElementById("study");
+  assert.match(s.textContent, /7\.16/, "missing the Pre-LN effect");
+  assert.match(s.textContent, /0\.44/, "missing the seed band");
+  assert.ok(s.querySelector("figure img[alt]"), "missing the architecture figure");
+});
+
+test("the abstract leads with the system, not the contamination finding", () => {
+  const abs = loadDoc(PAGE).querySelector(".abstract").textContent;
+  assert.match(abs, /212,424/);
+  assert.match(abs, /52\.3M/);
+  assert.doesNotMatch(abs, /contaminat/i);
 });

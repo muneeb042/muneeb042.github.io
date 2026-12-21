@@ -321,7 +321,10 @@ h1 {
   color: var(--muted);
   text-transform: uppercase;
 }
-img.thumb { padding: 0; object-fit: cover; }
+img.thumb { padding: 0; object-fit: cover; height: auto; background: #fff; }
+.thumb-link { display: block; line-height: 0; align-self: start; }
+.thumb-link:hover img.thumb,
+.thumb-link:focus-visible img.thumb { border-color: var(--cobalt); }
 
 .credit {
   margin-top: 40px;
@@ -339,6 +342,11 @@ img.thumb { padding: 0; object-fit: cover; }
   .thumb__big { font-size: 22px; }
   .thumb__cap { font-size: 8px; }
 }
+
+/* ===== Figures (write-up) ===== */
+.fig { margin: 18px 0 22px; max-width: 100%; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { margin-top: 8px; font-size: 12px; line-height: 1.55; color: var(--muted); max-width: var(--measure); }
 
 /* ===== Write-up ===== */
 /* Deliberately NOT .rail__id — that class is hidden at the mobile breakpoint,

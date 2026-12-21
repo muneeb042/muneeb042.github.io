@@ -6,14 +6,14 @@
     <title>Low-Resource NMT for Kashmiri &mdash; Muneeb Ahmad Ganie</title>
     <meta
       name="description"
-      content="A from-scratch English-Kashmiri translation system, and the discovery that 72% of the FLORES-200 Kashmiri test set is contaminated by the public corpora everyone trains on."
+      content="A from-scratch English-Kashmiri translation system: a 212,424-pair corpus, a 52.3M-parameter Transformer evaluated in both directions, and a seven-arm architecture study."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://muneeb042.github.io/projects/kashmiri-nmt.html" />
     <meta property="og:title" content="Low-Resource NMT for Kashmiri" />
     <meta
       property="og:description"
-      content="72% of the FLORES-200 Kashmiri test set is contaminated, and exact-hash guards return zero."
+      content="A 52.3M Transformer trained from scratch reaches parity with NLLB-600M into Kashmiri and trails it out of Kashmiri; at this data scale, data is the lever, not architecture."
     />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/print.css" media="print" />
@@ -24,25 +24,26 @@
     <nav class="rail" aria-label="Sections">
       <p class="rail__back"><a href="../index.html">&larr; Index</a></p>
       <a class="rail__link rail__link--current" href="#why">01 Why Kashmiri</a>
-      <a class="rail__link" href="#contamination">02 Contamination</a>
-      <a class="rail__link" href="#corpus">03 Corpus</a>
-      <a class="rail__link" href="#model">04 Model</a>
-      <a class="rail__link" href="#results">05 Results</a>
-      <a class="rail__link" href="#nulls">06 What didn't work</a>
-      <a class="rail__link" href="#limits">07 Limitations</a>
+      <a class="rail__link" href="#corpus">02 Corpus</a>
+      <a class="rail__link" href="#model">03 Model</a>
+      <a class="rail__link" href="#results">04 Results</a>
+      <a class="rail__link" href="#study">05 Architecture</a>
+      <a class="rail__link" href="#contamination">06 Benchmark check</a>
+      <a class="rail__link" href="#nulls">07 What didn't work</a>
+      <a class="rail__link" href="#limits">08 Limitations</a>
     </nav>
 
     <main class="page" id="main">
       <p class="writeup__kicker">Project &middot; Independent research &middot; 2026</p>
       <h1>Low-Resource Neural Machine Translation for Kashmiri</h1>
       <p class="abstract">
-        A 52.3M-parameter Transformer trained from scratch on a 10.75&nbsp;GiB slice of a shared
-        H100 reaches parity with NLLB-600M translating into Kashmiri, at roughly a twelfth of the
-        parameters &mdash; and lags it clearly in the other direction. Getting a trustworthy
-        number at all required first discovering that
-        <strong>72% of the standard FLORES-200 Kashmiri test set is contaminated</strong> by the
-        public corpora everyone trains on, and that exact-hash leakage guards return zero
-        against it.
+        An English&ndash;Kashmiri translation system built end to end: a
+        <strong>212,424-pair parallel corpus</strong> assembled from eight sources, a
+        <strong>52.3M-parameter Transformer</strong> trained from scratch on a 10.75&nbsp;GiB slice of
+        a shared H100, and an evaluation against six other systems in both directions. Into Kashmiri
+        it reaches parity with NLLB-600M at roughly a twelfth of the parameters; out of Kashmiri it
+        is clearly behind. A seven-arm, capacity-matched architecture study then showed that
+        <strong>at this data scale the recipe is not the lever &mdash; the data is</strong>.
       </p>
 
       <section id="why" class="section">
@@ -66,37 +67,8 @@
         </p>
       </section>
 
-      <section id="contamination" class="section">
-        <p class="section__label"><span>02 &middot; Contamination</span></p>
-        <h2>72% of the FLORES-200 Kashmiri test set is already in the training pool</h2>
-        <p class="prose">
-          <strong>729 of 1,012 FLORES-200 <code>kas_Arab</code> devtest segments have a twin in a
-          corpus built from BPCC and NLLB</strong> &mdash; 722 of 997 on the dev split. These are
-          the same sentences, differing by a stripped trailing period or a single diacritic.
-        </p>
-        <p class="prose">
-          <strong>Exact-hash leakage guards return zero against this.</strong> A hash list is
-          defeated entirely by one missing full stop; the overlap only becomes visible under
-          punctuation-and-case normalisation. My own guard had been passing cleanly for weeks.
-        </p>
-        <p class="prose">
-          Removing the contaminated material costs <strong>0.74% of the training corpus</strong>
-          &mdash; 1,458 pairs. Every removal is logged with its row, side, match kind, score, and
-          the FLORES line it matched. Decontaminating the <em>test</em> set was the wrong remedy:
-          at 72% exposure it would have left roughly 283 usable segments.
-        </p>
-        <p class="prose">
-          Two things keep this from being a self-serving finding. FLORES+ does not fix it &mdash;
-          its <code>kas_Arab</code> is byte-identical to FLORES-200 across all 1,012 rows. And
-          <strong>baseline exposure is unresolved in both directions</strong>, not favourable to
-          me: IndicTrans2 is built by the same group that authors BPCC, Microsoft's training data
-          is undisclosed, and NLLB's held-out status is likely but unverified. I cannot claim my
-          baselines are clean, so I do not.
-        </p>
-      </section>
-
       <section id="corpus" class="section">
-        <p class="section__label"><span>03 &middot; Corpus</span></p>
+        <p class="section__label"><span>02 &middot; Corpus</span></p>
         <h2>212,424 pairs, and a filter that was quietly discarding good ones</h2>
         <p class="prose">
           The final decontaminated corpus is <strong>212,424 training pairs and 969 dev
@@ -125,7 +97,7 @@
       </section>
 
       <section id="model" class="section">
-        <p class="section__label"><span>04 &middot; Model</span></p>
+        <p class="section__label"><span>03 &middot; Model</span></p>
         <h2>52.3M parameters, trained on a 10.75&nbsp;GiB slice of a shared GPU</h2>
         <p class="prose">
           A from-scratch encoder&ndash;decoder. No pretrained initialisation, no distillation
@@ -159,8 +131,13 @@
       </section>
 
       <section id="results" class="section">
-        <p class="section__label"><span>05 &middot; Results</span></p>
+        <p class="section__label"><span>04 &middot; Results</span></p>
         <h2>Parity into Kashmiri; a clear deficit out of it</h2>
+        <figure class="fig">
+          <img src="../assets/img/kashmiri-results.svg" width="920" height="300" loading="lazy"
+               alt="Two bar charts of chrF++ by system. English to Kashmiri: ours 31.87, NLLB-600M 31.06. Kashmiri to English: ours 45.87, NLLB-600M 53.52." />
+          <figcaption>FLORES-200 devtest chrF++, beam 5. Full figures, with BLEU, in the table below.</figcaption>
+        </figure>
         <div class="tablewrap">
           <table>
             <caption>
@@ -254,8 +231,79 @@
         </p>
       </section>
 
+      <section id="study" class="section">
+        <p class="section__label"><span>05 &middot; Architecture</span></p>
+        <h2>Seven capacity-matched arms, and only one lever that mattered</h2>
+        <p class="prose">
+          To find out what actually moves a small model on this much data, I ran a
+          bundle-then-leave-one-out study. Arm B bundles four changes to the baseline recipe
+          (Pre-LN, a 14-layer encoder with a 3-layer decoder, a 100k-step cosine schedule, and
+          dropout 0.2); each other arm removes exactly one of them, and every arm is matched to
+          64.9M parameters within 0.02%, with the decision metric and winner rule fixed before
+          training.
+        </p>
+        <figure class="fig">
+          <img src="../assets/img/kashmiri-architecture.svg" width="920" height="300" loading="lazy"
+               alt="Dot plot of chrF++ for seven architecture arms in both directions; six arms sit within about one point of each other, and arm D, without Pre-LN, is far lower." />
+          <figcaption>
+            FLORES-200 devtest chrF++, beam 5, averaged checkpoint, seed 42. Arm A is the baseline
+            recipe at the same size.
+          </figcaption>
+        </figure>
+        <p class="prose">
+          <strong>No arm beats a plain change of seed.</strong> The best arm on the pre-registered
+          metric, F, is 0.15 chrF++ ahead of a second seed of the reference model, inside the
+          0.44 seed band, and the six working arms span about one point. Width and depth trade
+          one for one at constant capacity.
+        </p>
+        <p class="prose">
+          The one large effect is <strong>removing Pre-LN</strong>: arm D loses 7.16 chrF++ into
+          Kashmiri and 12.31 out of it. It did not diverge. It trained cleanly to 100k steps and
+          its in-domain dev score is unremarkable, so <strong>Post-LN at this depth fails by not
+          generalising, and nothing in the training log reveals it</strong>.
+        </p>
+        <p class="prose">
+          The study also turned up a methodological warning. Across the six working arms, ranking
+          by the in-domain dev set runs opposite to both external tests (Spearman &minus;0.60
+          against FLORES), while the two external tests agree with each other. Including arm D
+          flips that correlation to about zero, because one catastrophic arm ranked last on
+          everything hides the inversion. A validation curve on in-domain data cannot pick the
+          model here.
+        </p>
+      </section>
+
+      <section id="contamination" class="section">
+        <p class="section__label"><span>06 &middot; Benchmark check</span></p>
+        <h2>Most of the FLORES-200 Kashmiri test set was already in the training pool</h2>
+        <p class="prose">
+          Before trusting any of the numbers above, I checked the benchmark against the training
+          data. <strong>729 of 1,012 FLORES-200 <code>kas_Arab</code> devtest segments have a twin in a
+          corpus built from BPCC and NLLB</strong> &mdash; 722 of 997 on the dev split. These are
+          the same sentences, differing by a stripped trailing period or a single diacritic.
+        </p>
+        <p class="prose">
+          <strong>Exact-hash leakage guards return zero against this.</strong> A hash list is
+          defeated entirely by one missing full stop; the overlap only becomes visible under
+          punctuation-and-case normalisation. My own guard had been passing cleanly for weeks.
+        </p>
+        <p class="prose">
+          Removing the contaminated material costs <strong>0.74% of the training corpus</strong>
+          &mdash; 1,458 pairs. Every removal is logged with its row, side, match kind, score, and
+          the FLORES line it matched. Decontaminating the <em>test</em> set was the wrong remedy:
+          at 72% exposure it would have left roughly 283 usable segments.
+        </p>
+        <p class="prose">
+          Two things keep this from being a self-serving finding. FLORES+ does not fix it &mdash;
+          its <code>kas_Arab</code> is byte-identical to FLORES-200 across all 1,012 rows. And
+          <strong>baseline exposure is unresolved in both directions</strong>, not favourable to
+          me: IndicTrans2 is built by the same group that authors BPCC, Microsoft's training data
+          is undisclosed, and NLLB's held-out status is likely but unverified. I cannot claim my
+          baselines are clean, so I do not.
+        </p>
+      </section>
+
       <section id="nulls" class="section">
-        <p class="section__label"><span>06 &middot; What didn't work</span></p>
+        <p class="section__label"><span>07 &middot; What didn't work</span></p>
         <h2>Four results that went the other way</h2>
 
         <div class="callout">
@@ -313,7 +361,7 @@
       </section>
 
       <section id="limits" class="section">
-        <p class="section__label"><span>07 &middot; Limitations</span></p>
+        <p class="section__label"><span>08 &middot; Limitations</span></p>
         <h2>What these numbers do not support</h2>
         <ul class="prose">
           <li>
