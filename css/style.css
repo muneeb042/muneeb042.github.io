@@ -338,6 +338,12 @@ img.thumb { padding: 0; object-fit: cover; height: auto; background: #fff; }
   .intro { grid-template-columns: 1fr; gap: 20px; }
   .portrait { width: 140px; height: 140px; font-size: 22px; margin: 0 auto; grid-row: 1; }
   .sheet .item { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px 8px; align-items: start; }
+  /* Grid children may shrink below their content's width (images, long links), or the
+     page grows wider than the phone. */
+  .sheet .item > *, .intro > * { min-width: 0; }
+  .item__body { overflow-wrap: anywhere; }
+  /* Entries without a thumbnail (experience) keep one full-width column. */
+  .sheet .item--plain { grid-template-columns: 1fr; padding: 12px 8px; }
   .thumb { width: 96px; padding: 6px 8px; }
   .thumb__big { font-size: 22px; }
   .thumb__cap { font-size: 8px; }
