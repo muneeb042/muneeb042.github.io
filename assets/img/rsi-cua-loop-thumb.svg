@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img">
+<rect width="320" height="240" fill="#fcfcfc"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6a6a6a"/></marker></defs>
+<path d="M191.7,52.7 A78,78 0 0 1 218.0,71.8" fill="none" stroke="#6a6a6a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M237.6,132.2 A78,78 0 0 1 227.5,163.0" fill="none" stroke="#6a6a6a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M176.2,200.3 A78,78 0 0 1 143.8,200.3" fill="none" stroke="#6a6a6a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M92.5,163.0 A78,78 0 0 1 82.4,132.2" fill="none" stroke="#6a6a6a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M102.0,71.8 A78,78 0 0 1 128.3,52.7" fill="none" stroke="#6a6a6a" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="160.0" cy="46.0" r="15" fill="#fff" stroke="#1b4dff" stroke-width="2.5"/>
+<text x="160.0" y="51.2" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1b4dff">1</text>
+<text x="160.0" y="17.0" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#111111">act</text>
+<circle cx="234.2" cy="99.9" r="15" fill="#fff" stroke="#1b4dff" stroke-width="2.5"/>
+<text x="234.2" y="105.1" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1b4dff">2</text>
+<text x="259.2" y="97.9" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#111111">misses</text>
+<circle cx="205.8" cy="187.1" r="15" fill="#fff" stroke="#1b4dff" stroke-width="2.5"/>
+<text x="205.8" y="192.4" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1b4dff">3</text>
+<text x="230.8" y="185.1" text-anchor="start" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#111111">propose</text>
+<circle cx="114.2" cy="187.1" r="15" fill="#fff" stroke="#1b4dff" stroke-width="2.5"/>
+<text x="114.2" y="192.4" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1b4dff">4</text>
+<text x="89.2" y="185.1" text-anchor="end" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#111111">test</text>
+<circle cx="85.8" cy="99.9" r="15" fill="#fff" stroke="#1b4dff" stroke-width="2.5"/>
+<text x="85.8" y="105.1" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1b4dff">5</text>
+<text x="60.8" y="97.9" text-anchor="end" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#111111">absorb</text>
+<text x="160" y="116.2" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13" fill="#6a6a6a">self-improving</text>
+<text x="160" y="132.4" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13" fill="#6a6a6a">GUI agent</text>
+</svg>
