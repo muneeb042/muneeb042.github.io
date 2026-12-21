@@ -102,7 +102,7 @@
               Rozain Shakeel, Abdul Rahman Mohammad Ali, <strong>Muneeb Mushtaq</strong>,
               Tausifa Jan Saleem, Tajamul Ashraf
             </p>
-            <p class="item__venue"><em>ECCV 2026</em> (poster)</p>
+            <p class="item__venue"><em>ECCV 2026</em> (poster) &middot; <em>Nov 2025&ndash;May 2026</em></p>
             <p class="item__links">
               <a href="https://rozainmalik.github.io/MedSPOT_web/">project page</a> /
               <a href="https://arxiv.org/abs/2603.19993">arXiv</a> /
@@ -134,7 +134,7 @@
             <h3 class="item__title">Teaching GUI Agents to Use Medical Imaging Software</h3>
             <p class="item__meta">Ongoing research &middot; data, models, and analysis</p>
             <p class="item__venue">
-              <em>2026&ndash;</em>
+              <em>May 2026&ndash;Nov 2026</em>
               <span class="badge badge--wip">In progress</span>
             </p>
             <p class="item__links"><a href="assets/img/clinical-grounding.gif">a five-step task (animation)</a></p>
@@ -162,7 +162,7 @@
             <h3 class="item__title">Recursive Self-Improvement for Computer-Use Agents</h3>
             <p class="item__meta">Research direction &middot; GAASH Lab</p>
             <p class="item__venue">
-              <em>2026&ndash;</em>
+              <em>Dec 2026&ndash;</em>
               <span class="badge badge--wip">In progress</span>
             </p>
             <p class="item__links"><a href="assets/img/rsi-cua-loop.svg">the planned loop</a></p>
@@ -187,7 +187,7 @@
             <h3 class="item__title">Token Compression for Document-Understanding VLMs</h3>
             <p class="item__meta">M.Tech research</p>
             <p class="item__venue">
-              <em>2026&ndash;</em>
+              <em>Jun 2026&ndash;</em>
               <span class="badge badge--wip">In progress</span>
             </p>
             <p class="item__summary">
@@ -239,27 +239,21 @@
         <article class="item">
           <a class="thumb-link" href="assets/img/attention-trace.gif">
             <img class="thumb" src="assets/img/attention-trace-thumb.gif" width="160" height="120" loading="lazy"
-                 alt="Animation of anchor-token attention layer by layer on a desktop screenshot: the target is found in the middle layers and lost in the deep ones" />
+                 alt="Animation, layer by layer, of where a grounding model looks on a desktop screenshot: the target is found partway through and then lost" />
           </a>
           <div class="item__body">
-            <h3 class="item__title">Failure Analysis of Attention-Based GUI Grounding</h3>
-            <p class="item__meta">GAASH Lab &middot; six benchmarks, every layer and head traced</p>
+            <h3 class="item__title">Why GUI Grounding Models Miss: A Failure Analysis</h3>
+            <p class="item__meta">GAASH Lab &middot; six benchmarks</p>
             <p class="item__venue"><em>2026</em></p>
-            <p class="item__links"><a href="assets/img/attention-trace.gif">attention trace (animation)</a></p>
+            <p class="item__links"><a href="assets/img/attention-trace.gif">layer-by-layer animation</a></p>
             <p class="item__summary">
-              Some GUI grounders do not generate coordinates at all. A learned anchor token placed
-              after the instruction attends over the screenshot's patch tokens, and the click is the
-              peak of a head-weighted sum of that attention across the backbone's full-attention
-              layers. I traced every layer and head of a 2B grounder of this kind on six benchmarks,
-              about 13,000 samples, and sorted each miss by its trajectory through the network: the
-              target never found, found and then lost, found but misread, or confused with a
-              similar element. Three mechanisms explain most misses. Targets smaller than one 32 px
-              token are found but missed at readout, and a perfect 16 px pick alone would add up to
-              23 points on OSWorld-G. Localisation peaks in the middle layers and is pulled away in
-              the deep ones, with the pull concentrated in a few heads of a single layer on every
-              benchmark. And small targets at the edge of dense, large screens are never found
-              (30.8% of targets under one token, against 3.9% above four). Rewriting the instruction
-              rarely helps; a layer-fused readout that leans on the middle layers did.
+              I followed a GUI grounding model through its layers on six benchmarks, about 13,000
+              samples, and sorted every miss by what went wrong on the way: the target was never
+              found, was found and then lost, was found but the click still landed off it, or was
+              confused with a similar element. Most misses came down to three causes: targets too
+              small for the model to resolve, a correct guess being overridden later in the network,
+              and small targets at the edges of crowded, high-resolution screens. Rewording the
+              instruction rarely helped. Changing how the final click is read out did.
             </p>
           </div>
         </article>
