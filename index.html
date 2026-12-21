@@ -124,31 +124,29 @@
         </article>
 
         <article class="item">
-          <a class="thumb-link" href="assets/img/gui-grounding.webp">
-            <img class="thumb" src="assets/img/gui-grounding-thumb.webp" width="160" height="120" loading="lazy"
-                 alt="Attention map on a clinical toolbar: the model's click lands inside the small target box" />
+          <a class="thumb-link" href="assets/img/clinical-grounding.gif">
+            <img class="thumb" src="assets/img/clinical-grounding-thumb.gif" width="160" height="120" loading="lazy"
+                 alt="Animation: a grounding model works through a five-step task in 3D Slicer; its attention settles on each target and the click lands inside it" />
           </a>
           <div class="item__body">
-            <h3 class="item__title">GUI Grounding for Clinical Software</h3>
+            <h3 class="item__title">Teaching GUI Agents to Use Medical Imaging Software</h3>
             <p class="item__meta">Ongoing research &middot; data, models, and analysis</p>
             <p class="item__venue">
               <em>2026&ndash;</em>
               <span class="badge badge--wip">In progress</span>
             </p>
+            <p class="item__links"><a href="assets/img/clinical-grounding.gif">a five-step task (animation)</a></p>
             <p class="item__summary">
-              Computer-use agents that operate clinical software &mdash; DICOM viewers,
-              radiotherapy planners, pathology tools &mdash; must first click the right element,
-              and these applications expose no DOM or accessibility tree, so no grounding training
-              data existed for them. I built an annotation pipeline that labels raw screenshots
-              from pixels alone: it proposes targets, writes three kinds of instruction for each,
-              re-grounds every instruction blind, and keeps a box only when the blind boxes agree
-              and a verifier reads its text back. Across thirty clinical applications it produced
-              roughly ten thousand verified instruction&ndash;box pairs. On that data I trained
-              compact attention-based grounders, bringing anchor-attention grounding to a hybrid
-              linear-attention backbone and updating only its few full-attention layers on a single
-              GPU. Controlled comparisons point to the data as the lever: clinical data moves task
-              completion far more than a much larger general set or a larger model, with the
-              biggest gains on applications never seen in training.
+              DICOM viewers and segmentation tools are crowded with small, look-alike icons and
+              specialist terms, and an agent that clicks the wrong one partway through a task has no
+              way back. Almost all public data for teaching models where to click comes from
+              websites, phones, and office software, so they reach medical programs unprepared. I am
+              building what is missing: an automatic labelling process that turns plain screenshots
+              of medical programs into click targets with written instructions, keeping a label only
+              when several independent checks agree on it; and small grounding models, trained on a
+              single GPU, that find the target from where their attention settles on the screen.
+              Early results point to targeted medical data doing more than either a much larger pile
+              of general data or a bigger model.
             </p>
           </div>
         </article>
@@ -203,13 +201,11 @@
               architecture study then showed that at this data scale the recipe is not the lever:
               only removing Pre-LN moved the score beyond seed noise.
             </p>
-            <dl class="mtx">
-              <dt>En&rarr;Ks</dt>
-              <dd>A course will normally cover all the issues discussed here in far greater detail, usually with practical experience.<br /><span lang="ks" dir="rtl">کورس چھ عام طور پٲٹھۍ ییٚتہ بحث کرنہٕ آمٕتۍ تمام مسلن ہنٛد احاطہٕ کران زیادٕ تفصیل سان، عام طور عملی تجربہٕ سۭتۍ۔</span></dd>
-              <dt>Ks&rarr;En</dt>
-              <dd><span lang="ks" dir="rtl">اطالوی منٛز چھُ تلفظ نسبتاً سہل تہٕ کیٛازِ زیادٕ تر الفاظ چھِ تتھے کٔنۍ یوان بولنہٕ یتھ کٔنۍ تم لیٚکھنہٕ چھ یوان۔</span><br />In Italian, the pronunciation is relatively easy and as most words are spoken in the same way as they are written.</dd>
-            </dl>
-            <p class="mtx__note">Model output, FLORES-200 devtest. More examples, errors included, in the write-up.</p>
+            <figure class="mtx-gif">
+              <img src="assets/img/kashmiri-examples.gif" width="900" height="410" loading="lazy"
+                   alt="Animation cycling through six FLORES-200 devtest sentences, three in each direction: the source, our model's translation, and the reference" />
+            </figure>
+            <p class="mtx__note">A seeded random sample, errors included. Full text in the write-up.</p>
           </div>
         </article>
 
@@ -299,10 +295,20 @@
         <article class="item item--plain">
           <div class="item__body">
             <h3 class="item__title">Graduate Research Assistant &mdash; GAASH Lab, NIT Srinagar</h3>
-            <p class="item__meta">
-              Co-authored MedSPOT: benchmark curation, evaluation protocol, and error taxonomy.
-              Training and evaluating GUI grounding models &middot; <em>Dec 2025&ndash;</em>
-            </p>
+            <p class="item__meta">Multimodal AI &middot; GUI grounding for vision&ndash;language models &middot; <em>Dec 2025&ndash;</em></p>
+            <ul class="item__points">
+              <li>Co-authored <strong>MedSPOT</strong> (ECCV 2026): curated two-thirds of the benchmark
+                videos, designed the sequential evaluation protocol and its metrics, and built the
+                six-class failure taxonomy.</li>
+              <li>Train attention-based GUI grounding models on single H100 MIG slices of the
+                university SLURM cluster, with resumable chained jobs.</li>
+              <li>Traced every layer and head of a grounder across six benchmarks to explain where its
+                misses come from, and tested the fixes that analysis suggested.</li>
+              <li>Built a shared evaluation harness so that every model and baseline is scored through
+                one code path on the same benchmarks.</li>
+              <li>Building labelled training data for medical imaging software, from collection
+                through automatic labelling and human checks.</li>
+            </ul>
           </div>
         </article>
 
@@ -310,27 +316,45 @@
           <div class="item__body">
             <h3 class="item__title">Research Intern &mdash; IIT Roorkee</h3>
             <p class="item__meta">
-              Supervised by Dr. Abdul Saleem Mir, Department of Electrical Engineering. Structured
-              surgical-instrument descriptions from laparoscopic frames with a Qwen
-              vision&ndash;language model &middot; <em>Dec 2025&ndash;Feb 2026</em>
+              Supervised by Dr. Abdul Saleem Mir, Department of Electrical Engineering &middot;
+              <em>Dec 2025&ndash;Feb 2026</em>
             </p>
+            <ul class="item__points">
+              <li>Built a pipeline that turns a laparoscopic frame and its unlabelled segmentation mask
+                into a structured, schema-validated description of each surgical instrument: tool
+                type, pose, tissue contact, and action.</li>
+              <li>Measured the data before designing for it: split each mask colour into connected
+                regions, computed statistics only inside the visible aperture, and filtered mask
+                noise, then had a Qwen vision&ndash;language model name tools against numbered
+                regions.</li>
+              <li>Ran it on the cluster with every output validated against the schema; documented the
+                remaining failure, where the model sees the right tool but cites the wrong region.</li>
+            </ul>
           </div>
         </article>
 
         <article class="item item--plain">
           <div class="item__body">
             <h3 class="item__title">Teaching Assistant &mdash; NIT Srinagar</h3>
-            <p class="item__meta">Python Programming Lab &middot; Computer Networks Lab &middot; <em>Sep 2025&ndash;</em></p>
+            <p class="item__meta"><em>Sep 2025&ndash;</em></p>
+            <ul class="item__points">
+              <li>Python Programming Lab, with Dr. Sparsh Sharma, and Computer Networks Lab, with
+                Dr. Mohammad Ahsan Chishti.</li>
+              <li>Run lab sessions, demonstrate concepts and practical work, and grade assignments.</li>
+            </ul>
           </div>
         </article>
 
         <article class="item item--plain">
           <div class="item__body">
-            <h3 class="item__title">AI Training Specialist &mdash; Scale AI / Outlier</h3>
-            <p class="item__meta">
-              RLHF data, prompt design, and model evaluation across Python, Java, and C++ &middot;
-              <em>Jan 2024&ndash;Sep 2025</em>
-            </p>
+            <h3 class="item__title">Coding Expert for AI Training &mdash; Scale AI / Outlier</h3>
+            <p class="item__meta"><em>Jan 2024&ndash;Sep 2025</em></p>
+            <ul class="item__points">
+              <li>Wrote and ranked responses for reinforcement learning from human feedback on code
+                generation.</li>
+              <li>Designed prompt sets and evaluation rubrics that tested model comprehension, answer
+                quality, and whether generated code actually ran, across Python, Java, and C++.</li>
+            </ul>
           </div>
         </article>
       </section>
