@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDoc, readHtml } from "./lib/dom.mjs";
 
-test("projects section holds exactly three items and no chess trainer", () => {
+test("projects section holds exactly four items and no chess trainer", () => {
   const doc = loadDoc("index.html");
-  assert.equal(doc.querySelectorAll("#projects .item").length, 3);
+  assert.equal(doc.querySelectorAll("#projects .item").length, 4);
   assert.doesNotMatch(readHtml("index.html"), /chess/i, "AI Chess Trainer is cut (spec §4)");
 });
 
