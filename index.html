@@ -6,7 +6,7 @@
     <title>Muneeb Ahmad Ganie &mdash; Multimodal AI</title>
     <meta
       name="description"
-      content="Muneeb Ahmad Ganie — M.Tech CSE at NIT Srinagar working on multimodal AI: GUI grounding for vision-language models and efficient document understanding. Seeking a PhD position for Fall 2027."
+      content="Muneeb Ahmad Ganie — M.Tech CSE and Graduate Research Assistant at GAASH Lab, NIT Srinagar, working on multimodal AI: GUI grounding for vision-language models and efficient document understanding. Seeking a PhD position for Fall 2027."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://muneeb042.github.io/" />
@@ -23,7 +23,7 @@
         "@type": "Person",
         "name": "Muneeb Ahmad Ganie",
         "url": "https://muneeb042.github.io/",
-        "jobTitle": "M.Tech Researcher",
+        "jobTitle": "Graduate Research Assistant",
         "affiliation": {
           "@type": "CollegeOrUniversity",
           "name": "National Institute of Technology Srinagar"
@@ -39,7 +39,10 @@
           "Document Understanding",
           "Low-Resource Machine Translation"
         ],
-        "sameAs": ["https://github.com/muneeb042"]
+        "sameAs": [
+          "https://github.com/muneeb042",
+          "https://www.linkedin.com/in/muneebahmad-ganie"
+        ]
       }
     </script>
   </head>
@@ -51,8 +54,8 @@
         <div class="intro__text">
           <h1>Muneeb Ahmad Ganie</h1>
           <p>
-            I am an M.Tech CSE student at <a href="https://nitsri.ac.in/">NIT Srinagar</a>, where I
-            work on <strong>multimodal AI</strong> &mdash; how vision&ndash;language models
+            I am an M.Tech CSE student and Graduate Research Assistant at GAASH Lab,
+            <a href="https://nitsri.ac.in/">NIT Srinagar</a>, where I work on <strong>multimodal AI</strong> &mdash; how vision&ndash;language models
             ground, read, and reason over real interfaces and documents rather than curated
             benchmark images.
           </p>
@@ -70,12 +73,11 @@
           <nav class="linkrow" aria-label="Profiles">
             <a href="mailto:muneebmushtaq042@gmail.com">Email</a> /
             <a href="cv.pdf">CV</a> /
-            <a href="https://github.com/muneeb042">GitHub</a>
+            <a href="https://github.com/muneeb042">GitHub</a> /
+            <a href="https://www.linkedin.com/in/muneebahmad-ganie">LinkedIn</a>
           </nav>
         </div>
-        <!-- Portrait slot. To use a photo, replace this div with
-             <img class="portrait" src="assets/img/portrait.jpg" alt="Muneeb Ahmad Ganie" width="200" height="200" /> -->
-        <div class="portrait" aria-hidden="true">MAG</div>
+        <img class="portrait" src="assets/img/portrait.webp" alt="Muneeb Ahmad Ganie" width="200" height="200" />
       </section>
 
       <section id="research" class="section">
@@ -86,10 +88,10 @@
         </p>
 
         <article class="item item--highlight">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">216</span>
-            <span class="thumb__cap">clinical GUI tasks<br />10 platforms</span>
-          </div>
+          <a class="thumb-link" href="assets/img/medspot-framework.webp">
+            <img class="thumb" src="assets/img/medspot-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="A clinical imaging application with the target toolbar button outlined" />
+          </a>
           <div class="item__body">
             <h3 class="item__title">
               <a href="https://rozainmalik.github.io/MedSPOT_web/">MedSPOT: A Workflow-Aware Sequential Grounding Benchmark for Clinical GUI</a>
@@ -120,10 +122,8 @@
         </article>
 
         <article class="item">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">GUI</span>
-            <span class="thumb__cap">interface<br />grounding</span>
-          </div>
+          <img class="thumb" src="assets/img/gui-grounding-thumb.webp" width="160" height="120" loading="lazy"
+               alt="A desktop code editor with the target element outlined in green and a wrong click marked in red" />
           <div class="item__body">
             <h3 class="item__title">Visual Grounding for GUI Agents</h3>
             <p class="item__meta">Ongoing research</p>
@@ -140,10 +140,10 @@
         </article>
 
         <article class="item">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">DOC</span>
-            <span class="thumb__cap">efficient document<br />understanding</span>
-          </div>
+          <a class="thumb-link" href="assets/img/doc-compression.webp">
+            <img class="thumb" src="assets/img/doc-compression-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="A financial table with all visual tokens kept, and the same table with a quarter kept, where the answer is lost" />
+          </a>
           <div class="item__body">
             <h3 class="item__title">Token Compression for Document-Understanding VLMs</h3>
             <p class="item__meta">M.Tech research</p>
@@ -164,59 +164,74 @@
         <h2>Projects</h2>
 
         <article class="item item--highlight">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">72%</span>
-            <span class="thumb__cap">FLORES-200 Kashmiri<br />test set overlap</span>
-          </div>
+          <a class="thumb-link" href="projects/kashmiri-nmt.html#results">
+            <img class="thumb" src="assets/img/kashmiri-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="Bar chart: chrF++ of our model against NLLB-600M in both translation directions" />
+          </a>
           <div class="item__body">
             <h3 class="item__title">
               <a href="projects/kashmiri-nmt.html">Low-Resource Neural Machine Translation for Kashmiri</a>
             </h3>
-            <p class="item__meta">Independent research &middot; English &harr; Kashmiri</p>
+            <p class="item__meta">Independent research &middot; English &harr; Kashmiri &middot; PyTorch, from scratch</p>
             <p class="item__venue"><em>2026</em></p>
             <p class="item__links"><a href="projects/kashmiri-nmt.html">full write-up</a></p>
             <p class="item__summary">
-              While building a from-scratch translation system for Kashmiri, I found that
-              <strong>72% of the FLORES-200 Kashmiri test set has a twin in the public corpora
-              everyone trains on</strong> &mdash; invisible to exact-hash leakage guards, which
-              return zero. Removing it costs 0.74% of the training data. The resulting 52.3M
-              model matches NLLB-600M into Kashmiri at a fraction of the size, and lags it out of
-              Kashmiri; the write-up gives both directions.
+              An English&ndash;Kashmiri translation system built end to end: a
+              <strong>212,424-pair parallel corpus</strong> assembled from eight sources, with a
+              language-ID filter written for how Kashmiri is actually spelled; a
+              <strong>52.3M-parameter Transformer</strong> trained from scratch on a slice of a shared
+              H100; and an evaluation against six other systems in both directions. Into Kashmiri it
+              reaches parity with NLLB-600M (31.87 vs 31.06 chrF++) at about a twelfth of the size;
+              out of Kashmiri it is 7.65 behind (45.87 vs 53.52). A seven-arm, capacity-matched
+              architecture study then showed that at this data scale the recipe is not the lever:
+              only removing Pre-LN moved the score beyond seed noise.
             </p>
           </div>
         </article>
 
         <article class="item">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">VLM</span>
-            <span class="thumb__cap">surgical scene<br />descriptions</span>
-          </div>
+          <a class="thumb-link" href="assets/img/surgical.webp">
+            <img class="thumb" src="assets/img/surgical-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="Laparoscopic frame with mask regions numbered and the grasper region highlighted" />
+          </a>
           <div class="item__body">
             <h3 class="item__title">Structured Surgical Scene Descriptions with Vision&ndash;Language Models</h3>
-            <p class="item__meta">Prompt design &middot; Qwen VLM &middot; schema-validated output</p>
-            <p class="item__venue"><em>2026</em></p>
+            <p class="item__meta">
+              Research internship, IIT Roorkee, supervised by
+              Dr. Abdul Saleem Mir, Department of Electrical Engineering
+            </p>
+            <p class="item__venue"><em>2025&ndash;2026</em></p>
             <p class="item__summary">
               A pipeline that turns an endoscopic frame and its segmentation mask into a
               structured description of the surgical instruments in view &mdash; what each tool
               is, where it is, what it touches, and what it is doing. There is no training: the
-              work is in building the right prompt for a general-purpose VLM, anchoring its
-              answers to mask regions, and mechanically validating every output against a schema.
+              masks are split into numbered candidate regions measured inside the visible aperture,
+              a Qwen3.5 VLM is asked to name each instrument against those regions, and every answer
+              is validated against a schema. On the first cluster run all 11 sample frames produced
+              schema-valid output; the open failure is grounding, where the model sees the right
+              tool but cites the wrong region.
             </p>
           </div>
         </article>
 
         <article class="item">
-          <div class="thumb" aria-hidden="true">
-            <span class="thumb__big">MRI</span>
-            <span class="thumb__cap">skull<br />stripping</span>
-          </div>
+          <a class="thumb-link" href="assets/img/skull.webp">
+            <img class="thumb" src="assets/img/skull-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="An axial brain MRI slice before and after skull stripping" />
+          </a>
           <div class="item__body">
-            <h3 class="item__title">Skull Stripping for Brain MRI</h3>
-            <p class="item__meta">Classical computer vision &middot; thresholding and morphology</p>
-            <p class="item__venue"><em>2023</em></p>
+            <h3 class="item__title">
+              <a href="https://github.com/muneeb042/Skull-Stripping">Skull Stripping for Brain MRI</a>
+            </h3>
+            <p class="item__meta">Classical computer vision &middot; NumPy, OpenCV &middot; BrainWeb</p>
+            <p class="item__venue"><em>2025</em></p>
+            <p class="item__links"><a href="https://github.com/muneeb042/Skull-Stripping">code</a></p>
             <p class="item__summary">
-              An end-to-end pipeline from 3D volumes to brain-extracted slices, using a custom
-              row-wise intensity algorithm with morphological post-processing.
+              A pipeline from a raw 181&nbsp;&times;&nbsp;217&nbsp;&times;&nbsp;181 BrainWeb volume to
+              skull-stripped slices. Region growing and boundary masking with morphology were tried
+              first and failed on most slices; the final method thresholds each slice at its mean
+              and scans every row from both sides, cutting the skull where a bright run is separated
+              from the brain by three or more dark pixels.
             </p>
           </div>
         </article>
@@ -227,8 +242,29 @@
 
         <article class="item item--plain">
           <div class="item__body">
+            <h3 class="item__title">Graduate Research Assistant &mdash; GAASH Lab, NIT Srinagar</h3>
+            <p class="item__meta">
+              Co-authored MedSPOT: benchmark curation, evaluation protocol, and error taxonomy.
+              Training and evaluating GUI grounding models &middot; <em>Dec 2025&ndash;</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="item item--plain">
+          <div class="item__body">
+            <h3 class="item__title">Research Intern &mdash; IIT Roorkee</h3>
+            <p class="item__meta">
+              Supervised by Dr. Abdul Saleem Mir, Department of Electrical Engineering. Structured
+              surgical-instrument descriptions from laparoscopic frames with a Qwen
+              vision&ndash;language model &middot; <em>Dec 2025&ndash;Feb 2026</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="item item--plain">
+          <div class="item__body">
             <h3 class="item__title">Teaching Assistant &mdash; NIT Srinagar</h3>
-            <p class="item__meta">Python Programming Lab &middot; Computer Networks Lab &middot; <em>2025&ndash;</em></p>
+            <p class="item__meta">Python Programming Lab &middot; Computer Networks Lab &middot; <em>Sep 2025&ndash;</em></p>
           </div>
         </article>
 
@@ -237,13 +273,15 @@
             <h3 class="item__title">AI Training Specialist &mdash; Scale AI / Outlier</h3>
             <p class="item__meta">
               RLHF data, prompt design, and model evaluation across Python, Java, and C++ &middot;
-              <em>2024&ndash;</em>
+              <em>Jan 2024&ndash;Sep 2025</em>
             </p>
           </div>
         </article>
       </section>
 
       <footer class="credit">
+        Images: surgical frame from CholecSeg8k (CC BY-NC-SA 4.0); desktop screenshot from
+        OSWorld-G; table from FinTabNet; MRI from BrainWeb.<br />
         Layout adapted from
         <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron&rsquo;s website</a>.
       </footer>

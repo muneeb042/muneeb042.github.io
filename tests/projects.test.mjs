@@ -8,19 +8,27 @@ test("projects section holds exactly three items and no chess trainer", () => {
   assert.doesNotMatch(readHtml("index.html"), /chess/i, "AI Chess Trainer is cut (spec §4)");
 });
 
-test("Kashmiri entry leads with the contamination finding and links to the write-up", () => {
+test("Kashmiri entry leads the projects, gives both directions, and links to the write-up", () => {
   const doc = loadDoc("index.html");
   const items = [...doc.querySelectorAll("#projects .item")];
   const kashmiri = items[0];
   assert.match(kashmiri.textContent, /Kashmiri/, "Kashmiri NMT must lead the projects section");
-  assert.match(kashmiri.textContent, /72%/, "must state the contamination figure");
+  assert.match(kashmiri.textContent, /31\.87/, "must state the En->Ks figure");
+  assert.match(kashmiri.textContent, /45\.87/, "must state the Ks->En figure beside it");
+  assert.doesNotMatch(kashmiri.textContent, /72%/, "contamination is no longer the headline (user, 2026-12-21)");
   assert.ok(
     kashmiri.querySelector('a[href="projects/kashmiri-nmt.html"]'),
     "must link to the write-up",
   );
 });
 
-test("experience section holds exactly two items", () => {
+test("the surgical project credits its IIT Roorkee supervisor", () => {
+  const html = readHtml("index.html");
+  assert.match(html, /Abdul Saleem Mir/);
+  assert.match(html, /IIT Roorkee/);
+});
+
+test("experience section holds exactly four items", () => {
   const doc = loadDoc("index.html");
-  assert.equal(doc.querySelectorAll("#experience .item").length, 2);
+  assert.equal(doc.querySelectorAll("#experience .item").length, 4);
 });
