@@ -88,9 +88,9 @@
         </p>
 
         <article class="item item--highlight">
-          <a class="thumb-link" href="assets/img/medspot-framework.webp">
-            <img class="thumb" src="assets/img/medspot-thumb.webp" width="160" height="120" loading="lazy"
-                 alt="A clinical imaging application with the target toolbar button outlined" />
+          <a class="thumb-link" href="assets/img/medspot-task.gif">
+            <img class="thumb" src="assets/img/medspot-task-thumb.gif" width="160" height="120" loading="lazy"
+                 alt="Animation of the benchmark's longest task: ten consecutive screens of a medical imaging application, each with its target outlined" />
           </a>
           <div class="item__body">
             <h3 class="item__title">
@@ -103,12 +103,14 @@
             <p class="item__venue"><em>ECCV 2026</em> (poster)</p>
             <p class="item__links">
               <a href="https://rozainmalik.github.io/MedSPOT_web/">project page</a> /
-              <a href="https://arxiv.org/abs/2603.19993">arXiv</a>
+              <a href="https://arxiv.org/abs/2603.19993">arXiv</a> /
+              <a href="assets/img/medspot-framework.webp">framework figure</a> /
+              <a href="assets/img/medspot-task.gif">longest task (animation)</a>
             </p>
             <p class="item__summary">
               Medical software is used in sequences, not single clicks. We built 216 task-driven
-              videos across 10 clinical platforms &mdash; 597 annotated keyframes, each task two
-              to three interdependent grounding steps &mdash; and scored 16 multimodal LLMs under
+              videos across 10 clinical platforms &mdash; 597 annotated keyframes, with tasks of two
+              to three interdependent grounding steps on average and up to ten &mdash; and scored 16 multimodal LLMs under
               a protocol that halts at the first error, so mistakes propagate the way they would
               in a clinic. Accuracy that looks acceptable on single-step grounding degrades
               substantially over two or three dependent steps.
@@ -122,19 +124,31 @@
         </article>
 
         <article class="item">
-          <img class="thumb" src="assets/img/gui-grounding-thumb.webp" width="160" height="120" loading="lazy"
-               alt="A desktop code editor with the target element outlined in green and a wrong click marked in red" />
+          <a class="thumb-link" href="assets/img/gui-grounding.webp">
+            <img class="thumb" src="assets/img/gui-grounding-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="Attention map on a clinical toolbar: the model's click lands inside the small target box" />
+          </a>
           <div class="item__body">
-            <h3 class="item__title">Visual Grounding for GUI Agents</h3>
-            <p class="item__meta">Ongoing research</p>
+            <h3 class="item__title">GUI Grounding for Clinical Software</h3>
+            <p class="item__meta">Ongoing research &middot; data, models, and analysis</p>
             <p class="item__venue">
               <em>2026&ndash;</em>
               <span class="badge badge--wip">In progress</span>
             </p>
             <p class="item__summary">
-              Agents that operate software have to find the right element on the screen before
-              they can act on it. This work looks at how vision&ndash;language models locate
-              interface elements, and how to make that more reliable.
+              Computer-use agents that operate clinical software &mdash; DICOM viewers,
+              radiotherapy planners, pathology tools &mdash; must first click the right element,
+              and these applications expose no DOM or accessibility tree, so no grounding training
+              data existed for them. I built an annotation pipeline that labels raw screenshots
+              from pixels alone: it proposes targets, writes three kinds of instruction for each,
+              re-grounds every instruction blind, and keeps a box only when the blind boxes agree
+              and a verifier reads its text back. Across thirty clinical applications it produced
+              roughly ten thousand verified instruction&ndash;box pairs. On that data I trained
+              compact attention-based grounders, bringing anchor-attention grounding to a hybrid
+              linear-attention backbone and updating only its few full-attention layers on a single
+              GPU. Controlled comparisons point to the data as the lever: clinical data moves task
+              completion far more than a much larger general set or a larger model, with the
+              biggest gains on applications never seen in training.
             </p>
           </div>
         </article>
@@ -174,7 +188,10 @@
             </h3>
             <p class="item__meta">Independent research &middot; English &harr; Kashmiri &middot; PyTorch, from scratch</p>
             <p class="item__venue"><em>2026</em></p>
-            <p class="item__links"><a href="projects/kashmiri-nmt.html">full write-up</a></p>
+            <p class="item__links">
+              <a href="projects/kashmiri-nmt.html">full write-up</a> /
+              <a href="projects/kashmiri-nmt.html#examples">example translations</a>
+            </p>
             <p class="item__summary">
               An English&ndash;Kashmiri translation system built end to end: a
               <strong>212,424-pair parallel corpus</strong> assembled from eight sources, with a
@@ -186,13 +203,48 @@
               architecture study then showed that at this data scale the recipe is not the lever:
               only removing Pre-LN moved the score beyond seed noise.
             </p>
+            <dl class="mtx">
+              <dt>En&rarr;Ks</dt>
+              <dd>A course will normally cover all the issues discussed here in far greater detail, usually with practical experience.<br /><span lang="ks" dir="rtl">کورس چھ عام طور پٲٹھۍ ییٚتہ بحث کرنہٕ آمٕتۍ تمام مسلن ہنٛد احاطہٕ کران زیادٕ تفصیل سان، عام طور عملی تجربہٕ سۭتۍ۔</span></dd>
+              <dt>Ks&rarr;En</dt>
+              <dd><span lang="ks" dir="rtl">اطالوی منٛز چھُ تلفظ نسبتاً سہل تہٕ کیٛازِ زیادٕ تر الفاظ چھِ تتھے کٔنۍ یوان بولنہٕ یتھ کٔنۍ تم لیٚکھنہٕ چھ یوان۔</span><br />In Italian, the pronunciation is relatively easy and as most words are spoken in the same way as they are written.</dd>
+            </dl>
+            <p class="mtx__note">Model output, FLORES-200 devtest. More examples, errors included, in the write-up.</p>
           </div>
         </article>
 
         <article class="item">
-          <a class="thumb-link" href="assets/img/surgical.webp">
-            <img class="thumb" src="assets/img/surgical-thumb.webp" width="160" height="120" loading="lazy"
-                 alt="Laparoscopic frame with mask regions numbered and the grasper region highlighted" />
+          <a class="thumb-link" href="assets/img/attention-trace.gif">
+            <img class="thumb" src="assets/img/attention-trace-thumb.gif" width="160" height="120" loading="lazy"
+                 alt="Animation of anchor-token attention layer by layer on a desktop screenshot: the target is found in the middle layers and lost in the deep ones" />
+          </a>
+          <div class="item__body">
+            <h3 class="item__title">Failure Analysis of Attention-Based GUI Grounding</h3>
+            <p class="item__meta">GAASH Lab &middot; six benchmarks, every layer and head traced</p>
+            <p class="item__venue"><em>2026</em></p>
+            <p class="item__links"><a href="assets/img/attention-trace.gif">attention trace (animation)</a></p>
+            <p class="item__summary">
+              Some GUI grounders do not generate coordinates at all. A learned anchor token placed
+              after the instruction attends over the screenshot's patch tokens, and the click is the
+              peak of a head-weighted sum of that attention across the backbone's full-attention
+              layers. I traced every layer and head of a 2B grounder of this kind on six benchmarks,
+              about 13,000 samples, and sorted each miss by its trajectory through the network: the
+              target never found, found and then lost, found but misread, or confused with a
+              similar element. Three mechanisms explain most misses. Targets smaller than one 32 px
+              token are found but missed at readout, and a perfect 16 px pick alone would add up to
+              23 points on OSWorld-G. Localisation peaks in the middle layers and is pulled away in
+              the deep ones, with the pull concentrated in a few heads of a single layer on every
+              benchmark. And small targets at the edge of dense, large screens are never found
+              (30.8% of targets under one token, against 3.9% above four). Rewriting the instruction
+              rarely helps; a layer-fused readout that leans on the middle layers did.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <a class="thumb-link" href="assets/img/surgical-pipeline.gif">
+            <img class="thumb" src="assets/img/surgical-pipeline-thumb.gif" width="160" height="120" loading="lazy"
+                 alt="Animation: a laparoscopic frame, its segmentation mask, the numbered candidate regions, and the grasper region named by the model" />
           </a>
           <div class="item__body">
             <h3 class="item__title">Structured Surgical Scene Descriptions with Vision&ndash;Language Models</h3>
@@ -201,6 +253,7 @@
               Dr. Abdul Saleem Mir, Department of Electrical Engineering
             </p>
             <p class="item__venue"><em>2025&ndash;2026</em></p>
+            <p class="item__links"><a href="assets/img/surgical-pipeline.gif">masking and annotation (animation)</a></p>
             <p class="item__summary">
               A pipeline that turns an endoscopic frame and its segmentation mask into a
               structured description of the surgical instruments in view &mdash; what each tool
@@ -215,9 +268,9 @@
         </article>
 
         <article class="item">
-          <a class="thumb-link" href="assets/img/skull.webp">
-            <img class="thumb" src="assets/img/skull-thumb.webp" width="160" height="120" loading="lazy"
-                 alt="An axial brain MRI slice before and after skull stripping" />
+          <a class="thumb-link" href="assets/img/skull-sweep.webp">
+            <img class="thumb" src="assets/img/skull-sweep-thumb.webp" width="160" height="120" loading="lazy"
+                 alt="Animation sweeping through axial brain MRI slices, original beside skull-stripped" />
           </a>
           <div class="item__body">
             <h3 class="item__title">
@@ -225,7 +278,10 @@
             </h3>
             <p class="item__meta">Classical computer vision &middot; NumPy, OpenCV &middot; BrainWeb</p>
             <p class="item__venue"><em>2025</em></p>
-            <p class="item__links"><a href="https://github.com/muneeb042/Skull-Stripping">code</a></p>
+            <p class="item__links">
+              <a href="https://github.com/muneeb042/Skull-Stripping">code</a> /
+              <a href="assets/img/skull-sweep.webp">slice sweep (animation)</a>
+            </p>
             <p class="item__summary">
               A pipeline from a raw 181&nbsp;&times;&nbsp;217&nbsp;&times;&nbsp;181 BrainWeb volume to
               skull-stripped slices. Region growing and boundary masking with morphology were tried
@@ -280,8 +336,8 @@
       </section>
 
       <footer class="credit">
-        Images: surgical frame from CholecSeg8k (CC BY-NC-SA 4.0); desktop screenshot from
-        OSWorld-G; table from FinTabNet; MRI from BrainWeb.<br />
+        Images: surgical frame from CholecSeg8k (CC BY-NC-SA 4.0); table from FinTabNet; MRI
+        from BrainWeb.<br />
         Layout adapted from
         <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron&rsquo;s website</a>.
       </footer>

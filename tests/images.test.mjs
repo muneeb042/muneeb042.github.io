@@ -1,11 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, statSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { loadDoc, htmlFiles, ROOT } from "./lib/dom.mjs";
 
 const MAX_THUMB_BYTES = 30 * 1024;
 const MAX_FIGURE_BYTES = 200 * 1024;
+/** Animations: thumbnails load lazily on the homepage; full GIFs load only when clicked. */
+const MAX_GIF_THUMB_BYTES = 160 * 1024;
+const MAX_GIF_BYTES = 1200 * 1024;
 
 test("every research and project entry shows an image thumbnail with alt text", () => {
   const doc = loadDoc("index.html");
@@ -29,7 +32,9 @@ test("every referenced image exists and stays within its size budget", () => {
     for (const ref of refs) {
       const path = join(ROOT, dirname(file), ref);
       assert.ok(existsSync(path), `${file}: missing image ${ref}`);
-      const limit = /-thumb\./.test(ref) ? MAX_THUMB_BYTES : MAX_FIGURE_BYTES;
+      const gif = /\.gif$/.test(ref) || (/\.webp$/.test(ref) && readFileSync(path).includes("ANIM"));
+      const thumb = /-thumb\./.test(ref);
+      const limit = gif ? (thumb ? MAX_GIF_THUMB_BYTES : MAX_GIF_BYTES) : thumb ? MAX_THUMB_BYTES : MAX_FIGURE_BYTES;
       assert.ok(statSync(path).size < limit, `${file}: ${ref} is over ${limit / 1024}KB`);
     }
   }

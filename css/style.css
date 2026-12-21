@@ -348,6 +348,16 @@ img.thumb { padding: 0; object-fit: cover; height: auto; background: #fff; }
 .fig img { display: block; width: 100%; height: auto; }
 .fig figcaption { margin-top: 8px; font-size: 12px; line-height: 1.55; color: var(--muted); max-width: var(--measure); }
 
+/* ===== Translation examples ===== */
+.mtx { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0 4px; font-size: 13px; line-height: 1.6; }
+.mtx dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.mtx dd { margin: 0; color: #333; }
+.mtx [lang="ks"] { display: inline-block; width: 100%; text-align: right; font-family: "Segoe UI", "Noto Naskh Arabic", "Noto Nastaliq Urdu", sans-serif; font-size: 15px; }
+.mtx__note { font-size: 11.5px; color: var(--faint); margin: 2px 0 0; }
+.mtx-list { display: grid; gap: 14px; margin: 16px 0 18px; max-width: var(--measure); }
+.mtx-ex { border-left: 2px solid var(--hairline); padding-left: 12px; }
+.mtx-ex__dir { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); margin: 0; }
+
 /* ===== Write-up ===== */
 /* Deliberately NOT .rail__id — that class is hidden at the mobile breakpoint,
    and the back-to-index link must survive there. */

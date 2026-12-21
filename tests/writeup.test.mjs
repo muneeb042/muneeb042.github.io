@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { loadDoc, readHtml } from "./lib/dom.mjs";
 
 const PAGE = "projects/kashmiri-nmt.html";
-const SECTIONS = ["why", "corpus", "model", "results", "study", "contamination", "nulls", "limits"];
+const SECTIONS = ["why", "corpus", "model", "results", "examples", "study", "contamination", "nulls", "limits"];
 
-test("write-up has all eight sections in order", () => {
+test("write-up has all nine sections in order", () => {
   const doc = loadDoc(PAGE);
   const ids = [...doc.querySelectorAll("main section")].map((s) => s.id);
   assert.deepEqual(ids, SECTIONS);
@@ -97,4 +97,13 @@ test("the abstract leads with the system, not the contamination finding", () => 
   assert.match(abs, /212,424/);
   assert.match(abs, /52\.3M/);
   assert.doesNotMatch(abs, /contaminat/i);
+});
+
+test("examples show model output in both directions, with references and Kashmiri marked RTL", () => {
+  const doc = loadDoc(PAGE);
+  const s = doc.getElementById("examples");
+  const dirs = [...s.querySelectorAll(".mtx-ex__dir")].map((d) => d.textContent);
+  assert.ok(dirs.some((d) => /En.Ks/.test(d)) && dirs.some((d) => /Ks.En/.test(d)), "need both directions");
+  assert.ok(s.querySelectorAll('[lang="ks"][dir="rtl"]').length >= 8, "Kashmiri text must be lang=ks dir=rtl");
+  assert.match(s.textContent, /Reference/);
 });
