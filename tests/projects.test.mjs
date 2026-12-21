@@ -32,3 +32,10 @@ test("experience section holds exactly four items", () => {
   const doc = loadDoc("index.html");
   assert.equal(doc.querySelectorAll("#experience .item").length, 4);
 });
+
+test("every experience entry is detailed with at least two points", () => {
+  const doc = loadDoc("index.html");
+  for (const item of doc.querySelectorAll("#experience .item")) {
+    assert.ok(item.querySelectorAll(".item__points li").length >= 2, item.querySelector("h3").textContent);
+  }
+});

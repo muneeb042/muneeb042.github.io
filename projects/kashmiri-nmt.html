@@ -236,85 +236,73 @@
         <p class="section__label"><span>05 &middot; Examples</span></p>
         <h2>What the output looks like, in both directions</h2>
         <p class="prose">
-          Eight FLORES-200 devtest sentences of 10 to 22 words, drawn at random with a fixed seed
+          Six FLORES-200 devtest sentences of 7 to 14 words, drawn at random with a fixed seed
           rather than picked, and translated by the reference model (averaged checkpoint, beam 5),
-          four in each direction. The training corpus was decontaminated against FLORES, so none
+          three in each direction. The training corpus was decontaminated against FLORES, so none
           of these sentences was seen in training.
         </p>
+        <figure class="fig">
+          <img src="../assets/img/kashmiri-examples.gif" width="900" height="410" loading="lazy"
+               alt="Animation cycling through the six examples below: source, model output, and reference" />
+        </figure>
         <div class="mtx-list">
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #218</p>
+            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #394</p>
             <dl class="mtx">
-              <dt>Source</dt><dd>Later reports then stated the plane received a bomb threat and was diverted back to Afghanistan, landing in Kandahar.</dd>
-              <dt>Model</dt><dd><span lang="ks" dir="rtl">اَمہِ پتہٕ ووٚن پتہٕ زِ ہوٲئی جہازَس مِلیوٚو بمبٲری ہُنٛد خطرٕ تہٕ آو قندھارَس منٛز وسِتھ افغٲنِستان واپس۔</span></dd>
-              <dt>Reference</dt><dd><span lang="ks" dir="rtl">امہِ پتہٕ آو بیانن منٛزونٛنہٕ زِ یہِ ہوٲیی جہازٕ آو دھمکی دِتھ واپس افغٲنستانس کُن پھِرنہٕ تہٕ قندھارس منٛز والنہٕ۔</span></dd>
+              <dt>Source</dt><dd>The top of the tower was special sanctuary for the god.</dd>
+              <dt>Model</dt><dd><span lang="ks" dir="rtl">مینارس پیٹھ اوس دیوتاہس خٲطرٕ خاص پناہ گاہ۔</span></dd>
+              <dt>Reference</dt><dd><span lang="ks" dir="rtl">ٹاورٕکۍ ٹاپ ٲسۍ دیوتاہَن خٲطرٕ خاص سینٛکچُری۔</span></dd>
             </dl>
           </div>
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #578</p>
+            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #182</p>
             <dl class="mtx">
-              <dt>Source</dt><dd>Virtually all computers in use today are based on the manipulation of information which is coded in the form of binary numbers.</dd>
-              <dt>Model</dt><dd><span lang="ks" dir="rtl">از استعمالس منز چِھ تمام کمپیوٹر معلوماتن ہنز ہیرا پھیری پیٹھ مبنی یوس بائنری نمبرن ہنز شکلہ منز کوڈ چُھ یوان کرنہٕ۔</span></dd>
-              <dt>Reference</dt><dd><span lang="ks" dir="rtl">عملی طورس پیٹھ یم سٲری کمپیوٹر آز کل استعمال چھِ گژھَان تیم چھِ معلوماتچہ ہیرا پھیری یپیٹھ مبنی یُس بائنری نمبرن ہنزِ شکلن منز کوڈ چِھ یوان کرنٕہ۔</span></dd>
+              <dt>Source</dt><dd>A moderate earthquake shook western Montana at 10:08 p.m. on Monday.</dd>
+              <dt>Model</dt><dd><span lang="ks" dir="rtl">ژٔنٛدٕروارِ دۄہ صبحٲچہ 10:08 بجہ ووت اکھ معموٗلی بُنیُل مغربی مونٹانا۔</span></dd>
+              <dt>Reference</dt><dd><span lang="ks" dir="rtl">اکہِ درمیٲنی طرزٕکۍ بٕن،لۍ ہِلوو مغربی مونٹانا ژٔنٛدٕروارِ دۄہہ راتھ کیۭتھ ۱٠ بٔجتھ ۸ منٹن پیٚٹھ۔ </span></dd>
             </dl>
           </div>
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #881</p>
+            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #607</p>
             <dl class="mtx">
-              <dt>Source</dt><dd>A course will normally cover all the issues discussed here in far greater detail, usually with practical experience.</dd>
-              <dt>Model</dt><dd><span lang="ks" dir="rtl">کورس چھ عام طور پٲٹھۍ ییٚتہ بحث کرنہٕ آمٕتۍ تمام مسلن ہنٛد احاطہٕ کران زیادٕ تفصیل سان، عام طور عملی تجربہٕ سۭتۍ۔</span></dd>
-              <dt>Reference</dt><dd><span lang="ks" dir="rtl">اکھ کورس چُھ عام طورس پیٹھ تمن تمامن امور ہند احاطہٕ کران یوس یتہٕ زیادٕ تفصیل سٕتۍ چِھ زیرِ بحث یوان، عام طورس پیٹھ عملی تجربس سٕتۍ۔</span></dd>
+              <dt>Source</dt><dd>An example is visiting, photographing, and learning about organgatuangs in Borneo.</dd>
+              <dt>Model</dt><dd><span lang="ks" dir="rtl">اکھ مثال چھ بورنیوہس منٛز آرگنگاٹونگن متعلق دورٕ، فوٹو گرافنگ تہٕ ہیٚچھان۔</span></dd>
+              <dt>Reference</dt><dd><span lang="ks" dir="rtl">اکھ مثال چِھ بورنیوہس منز ارگینگیٹوانگسُک دۄرہ کرُن، تصویر تُلنۍ تہٕ اتھ بارس منز ہیچُھن۔</span></dd>
             </dl>
           </div>
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">En&rarr;Ks &middot; devtest #894</p>
+            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #79</p>
             <dl class="mtx">
-              <dt>Source</dt><dd>Re-entry shock comes on sooner than culture shock (there&#x27;s less of a honeymoon phase), lasts longer, and can be more severe.</dd>
-              <dt>Model</dt><dd><span lang="ks" dir="rtl">رینٹری صدمہٕ چھ ثقافت صدمہٕ کھوتہٕ جلدی یوان (یمن ہنٛد ہنیمون مرحلہٕک کم)، چھ زیٹھ روزان، تہٕ یہ ہیٚکہ زیادٕ شدید ٲستھ۔</span></dd>
-              <dt>Reference</dt><dd><span lang="ks" dir="rtl">ثقافٔتی صدمہٕ برۄنٛہہ چھُ یِوان وااپَس یِنُک صدمہٕ ( یٚیلہ زَن ہنی موُنُک مَرحلہ کَم چھُ آسان)، یُس زَن روزان چُھ واریاہَس کالَس تہٕ بیٚیہِ چھُ خطرناک آسان۔</span></dd>
+              <dt>Source</dt><dd><span lang="ks" dir="rtl">امریکی صدر جارج ڈبلیو بشَن کوٚر اعلانُک خیر مقدم۔</span></dd>
+              <dt>Model</dt><dd>American President George W. Bush sued the announcement.</dd>
+              <dt>Reference</dt><dd>U.S. President George W. Bush welcomed the announcement.</dd>
             </dl>
           </div>
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #192</p>
+            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #110</p>
             <dl class="mtx">
-              <dt>Source</dt><dd><span lang="ks" dir="rtl">ایوانٕکۍ سابقہٕ اسپیکر نیوٹ گنگرچ ، ٹیکساسمکۍ گورنر رک پیری تہٕ کانگریسٕچ خوتون مشیل بچمین روٗدۍ بالترتیب ژوٗرمس ، پوٗنٛژِمس تہٕ شیٚیمس نمبرس پیٚٹھ۔</span></dd>
-              <dt>Model</dt><dd>Rick Perry, Governor of the House&#x27;s former Speaker Newtgungarch, Texasam and Khotan Michel Bachman, finished fourth, fifth, and sixth respectively.</dd>
-              <dt>Reference</dt><dd>Former House Speaker Newt Gingrich, Texas governor Rick Perry, and Congresswoman Michele Bachmann finished in fourth, fifth, and sixth place, respectively.</dd>
+              <dt>Source</dt><dd><span lang="ks" dir="rtl">تم کٰر افسرن پننہٕ کرہینہٕ اولڈسوموبائل سازشٕ ہنز ہدایت یوٛس 500 فٹٕ دور چِھ۔</span></dd>
+              <dt>Model</dt><dd>He was directed by his black Odsomobile instrumentalist who was 500 feet away.</dd>
+              <dt>Reference</dt><dd>She directed officers to her black Oldsmobile Intrigue which was 500 feet away.</dd>
             </dl>
           </div>
           <div class="mtx-ex">
-            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #392</p>
+            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #942</p>
             <dl class="mtx">
-              <dt>Source</dt><dd><span lang="ks" dir="rtl">ہر مندرس منٛز ٲس اکھ کھُلہٕ آنٛگُن مندرٕ باپَتھ اکھ اندرونی سیٚنٛکچُری یَتھ منٛز صرف پجٲری ہیٚکہِ ہا دٲخٕل گٔژھِتھ ۔</span></dd>
-              <dt>Model</dt><dd>Each temple had an indoor sandcurry for an open yard temple with only priests entering.</dd>
-              <dt>Reference</dt><dd>Each temple had an open temple courtyard and then an inner sanctuary that only the priests could enter.</dd>
-            </dl>
-          </div>
-          <div class="mtx-ex">
-            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #976</p>
-            <dl class="mtx">
-              <dt>Source</dt><dd><span lang="ks" dir="rtl">اطالوی منٛز چھُ تلفظ نسبتاً سہل تہٕ کیٛازِ زیادٕ تر الفاظ چھِ تتھے کٔنۍ یوان بولنہٕ یتھ کٔنۍ تم لیٚکھنہٕ چھ یوان۔</span></dd>
-              <dt>Model</dt><dd>In Italian, the pronunciation is relatively easy and as most words are spoken in the same way as they are written.</dd>
-              <dt>Reference</dt><dd>Pronunciation is relatively easy in Italian since most words are pronounced exactly how they are written</dd>
-            </dl>
-          </div>
-          <div class="mtx-ex">
-            <p class="mtx-ex__dir">Ks&rarr;En &middot; devtest #740</p>
-            <dl class="mtx">
-              <dt>Source</dt><dd><span lang="ks" dir="rtl">زیادہ تٔر اضلاعہن منز چھ لوکُٹ جاپانی کوسٹر بٔسہ پیش کرنہ یوان ،یم آرام دہ تہ مضبوط چھ۔</span></dd>
-              <dt>Model</dt><dd>In most studies, small Japanese coasters are served, which are comfortable and strong.</dd>
-              <dt>Reference</dt><dd>Most districts are served by small Japanese Coaster Buses, which are comfortable and sturdy.</dd>
+              <dt>Source</dt><dd><span lang="ks" dir="rtl">مالڈوواہُک بوٚڑ مذہب چھ کٹر عیسٲے۔</span></dd>
+              <dt>Model</dt><dd>The major religion of Maldova is the Cutter Christian.</dd>
+              <dt>Reference</dt><dd>The major religion in Moldova is Orthodox Christian.</dd>
             </dl>
           </div>
         </div>
         <p class="prose">
-          The errors are the expected ones for a small model trained on 212k pairs. Proper nouns
-          that are rare in the corpus get transliterated wrongly (&ldquo;Newtgungarch&rdquo;), a rare
-          word is replaced by a similar-sounding one (&ldquo;sandcurry&rdquo; for
-          <em>sanctuary</em>), and a sentence can come back fluent but with one content word
-          changed (&ldquo;studies&rdquo; for <em>districts</em>). English output is usually fluent
-          even when it is wrong, which is why the out-of-Kashmiri chrF++ gap matters more than it
-          reads.
+          The errors are the ones to expect from a small model trained on 212k pairs. Rare names
+          come back misspelled (&ldquo;Maldova&rdquo;, &ldquo;Odsomobile&rdquo;). A word can be
+          read too literally: the Kashmiri for <em>Orthodox</em> also means <em>staunch</em>, and
+          the model wrote &ldquo;Cutter Christian&rdquo;. A single wrong verb can reverse a
+          sentence (&ldquo;sued&rdquo; for <em>welcomed</em>), and into Kashmiri the model turned
+          <em>p.m.</em> into morning. The English output stays fluent even when it is wrong, which
+          is why the out-of-Kashmiri gap matters more than it reads.
         </p>
       </section>
 

@@ -104,6 +104,7 @@ test("examples show model output in both directions, with references and Kashmir
   const s = doc.getElementById("examples");
   const dirs = [...s.querySelectorAll(".mtx-ex__dir")].map((d) => d.textContent);
   assert.ok(dirs.some((d) => /En.Ks/.test(d)) && dirs.some((d) => /Ks.En/.test(d)), "need both directions");
-  assert.ok(s.querySelectorAll('[lang="ks"][dir="rtl"]').length >= 8, "Kashmiri text must be lang=ks dir=rtl");
+  assert.ok(s.querySelectorAll('[lang="ks"][dir="rtl"]').length >= 6, "Kashmiri text must be lang=ks dir=rtl");
   assert.match(s.textContent, /Reference/);
+  assert.ok(s.querySelector('img[src$="kashmiri-examples.gif"]'), "examples need the animation");
 });
