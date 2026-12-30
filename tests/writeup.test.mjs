@@ -25,7 +25,7 @@ test("contamination section states the finding with its even-handed caveat", () 
   assert.match(
     s.textContent,
     /unresolved/i,
-    "must state baseline exposure is unresolved in both directions (spec §5.4/02)",
+    "must state baseline exposure is unresolved in both directions",
   );
 });
 
@@ -80,7 +80,7 @@ test("corpus section corrects the diacritic framing and carries both caveats", (
   assert.doesNotMatch(
     readHtml(PAGE),
     /Unicode diacritic-matching defect/i,
-    "the CV's framing is wrong; it was a heuristic design flaw (spec §5.4/03)",
+    "the CV's framing is wrong; it was a heuristic design flaw",
   );
 });
 

@@ -16,6 +16,9 @@ Content is written directly in the HTML. There is no data file and no template s
 | The Kashmiri write-up | `projects/kashmiri-nmt.html` |
 | Colours, type, spacing | the `:root` block in `css/style.css` |
 
+After any change to `css/`, run `node tools/stamp-css.mjs`. It stamps the stylesheet links with a
+hash of the CSS so phones fetch the new file instead of a cached one; a test fails if you forget.
+
 ### Adding a paper
 
 Copy an existing `<article class="item">` block inside `#research` and edit it. The homepage
@@ -42,16 +45,11 @@ npm test      # the full suite
 npm run validate
 ```
 
-### The claims guard — read this before editing content
+### The content guards: read this before editing content
 
-`tests/claims.test.mjs` enforces the research ledger. It fails the build if a page
-contains a retracted or contaminated figure, or quotes a number that requires a caveat
-without that caveat present.
-
-**If this test fails, the content is wrong, not the test.** Every entry traces to a row in
-`docs/superpowers/specs/2026-08-12-portfolio-design.md` §5.5, which in turn traces to
-`research-paper-ledger.md` §2 in the Translation project. Do not delete an entry to make a
-build pass.
+`tests/private/` holds extra checks on what the pages may say. It is gitignored, because everything
+in this repository is public, so it exists only on the author's machine. `npm test` runs it when it
+is there. If one of those checks fails, fix the content, not the check.
 
 Three rules worth knowing before you edit:
 
@@ -68,17 +66,18 @@ Three rules worth knowing before you edit:
 cd cv && pdflatex cv.tex && cp cv.pdf ../cv.pdf
 ```
 
-Keep it in step with the homepage. Numbers about the Kashmiri project follow the same ledger as the
-site (see "The claims guard" above): never state parity without the Ks->En figure beside it.
+Keep it in step with the homepage. Numbers about the Kashmiri project follow the same rules as
+the site (see "The content guards" above): never state parity without the Ks->En figure beside it.
 
 ## Deploying
 
 Push to `main`. GitHub Pages serves the repository root; the site is live in about 30 seconds.
 
-`node_modules/` and `package-lock.json` are gitignored and never deployed.
+Every tracked file is public, both in the repository and at the site's URL. Internal notes
+(`docs/superpowers/`), the private guards, `node_modules/` and `package-lock.json` are gitignored.
 
 ## Outstanding
 
-See §9 of the spec. In short: decide the publication name (arXiv says "Muneeb Mushtaq", this
+Decide the publication name (arXiv says "Muneeb Mushtaq", this
 site says "Muneeb Ahmad Ganie"), add LinkedIn and Google Scholar links when available, and
 add figures to the Kashmiri write-up.

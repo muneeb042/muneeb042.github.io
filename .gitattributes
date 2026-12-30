@@ -1,0 +1,2 @@
+# LF everywhere, so the CSS hashes from tools/stamp-css.mjs match on every machine
+* text=auto eol=lf

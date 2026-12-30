@@ -20,7 +20,7 @@ test("MedSPOT entry carries venue badge, arXiv link, and project site", () => {
 test("MedSPOT states the author's specific contribution", () => {
   const doc = loadDoc("index.html");
   const note = doc.querySelector("#research .note");
-  assert.ok(note, "MedSPOT needs a contribution note (spec §5.2)");
+  assert.ok(note, "MedSPOT needs a contribution note");
   assert.match(note.textContent, /two-thirds/i, "contribution must state the data curation share");
   assert.match(note.textContent, /taxonomy/i, "contribution must state the failure taxonomy");
 });
@@ -34,6 +34,6 @@ test("token compression is badged in progress and cites no numbers", () => {
   assert.doesNotMatch(
     tc.textContent,
     /\d+\.\d+\s*(chrF|BLEU|%)/i,
-    "in-progress work must not cite results (spec §5.3)",
+    "in-progress work must not cite results",
   );
 });

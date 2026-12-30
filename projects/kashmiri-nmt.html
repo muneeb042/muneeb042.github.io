@@ -15,8 +15,8 @@
       property="og:description"
       content="A 52.3M Transformer trained from scratch reaches parity with NLLB-600M into Kashmiri and trails it out of Kashmiri; at this data scale, data is the lever, not architecture."
     />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/print.css" media="print" />
+    <link rel="stylesheet" href="../css/style.css?v=40334bc8" />
+    <link rel="stylesheet" href="../css/print.css?v=85b0ed97" media="print" />
   </head>
   <body class="writeup">
     <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
         An English&ndash;Kashmiri translation system built end to end: a
         <strong>212,424-pair parallel corpus</strong> assembled from eight sources, a
         <strong>52.3M-parameter Transformer</strong> trained from scratch on a 10.75&nbsp;GiB slice of
-        a shared H100, and an evaluation against six other systems in both directions. Into Kashmiri
+        a shared H100, and an evaluation against five other systems in both directions. Into Kashmiri
         it reaches parity with NLLB-600M at roughly a twelfth of the parameters; out of Kashmiri it
         is clearly behind. A seven-arm, capacity-matched architecture study then showed that
         <strong>at this data scale the recipe is not the lever &mdash; the data is</strong>.
@@ -203,33 +203,6 @@
           beam 5: beam 4 reproduced bit-exact, and moving to beam 5 shifts any baseline by at most
           0.19, so the decode difference is measured and immaterial rather than hand-waved.
         </p>
-        <h2>The same comparison on the target domain</h2>
-        <p class="prose">
-          On an in-domain English&rarr;Kashmiri benchmark scored by the geometric mean of BLEU and
-          chrF++, a <strong>fully finetuned 1B multilingual model only ties the 52.3M model
-          trained from scratch</strong>, while being roughly nineteen times larger.
-        </p>
-        <div class="tablewrap">
-          <table>
-            <thead>
-              <tr><th scope="col">System</th><th scope="col">Score</th></tr>
-            </thead>
-            <tbody>
-              <tr class="ours"><td>Ours &mdash; 52.3M from scratch</td><td>13.15</td></tr>
-              <tr><td>IndicTrans2-1B, full finetune, 2 epochs</td><td>13.04</td></tr>
-              <tr><td>IndicTrans2-1B, finetune, 1 epoch</td><td>11.44</td></tr>
-              <tr><td>IndicTrans2-1B, LoRA</td><td>8.00</td></tr>
-              <tr><td>IndicTrans2-1B, zero-shot</td><td>7.67</td></tr>
-              <tr><td>NLLB-600M, zero-shot</td><td>4.44</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="prose">
-          The tempting conclusion &mdash; that finetuning fails to carry over &mdash; is wrong.
-          Finetuning moved this metric by <strong>70%</strong>, from 7.67 to 13.04. What it did
-          not move was FLORES, which stayed flat. The correct reading is narrower and more
-          useful: <strong>FLORES is not the verdict on a domain task</strong>.
-        </p>
       </section>
 
       <section id="examples" class="section">
@@ -308,7 +281,7 @@
 
       <section id="study" class="section">
         <p class="section__label"><span>06 &middot; Architecture</span></p>
-        <h2>Seven capacity-matched arms, and only one lever that mattered</h2>
+        <h2>Seven capacity-matched arms, and none beat a change of seed</h2>
         <p class="prose">
           To find out what actually moves a small model on this much data, I ran a
           bundle-then-leave-one-out study. Arm B bundles four changes to the baseline recipe
@@ -338,9 +311,13 @@
           generalising, and nothing in the training log reveals it</strong>.
         </p>
         <p class="prose">
+          Dropout is the only other change that clears the seed band, and it went the wrong way:
+          putting it back from 0.2 to the baseline 0.3 gains 0.89 into Kashmiri. The cosine
+          schedule and the deeper encoder each move that score by 0.12 or less.
+        </p>
+        <p class="prose">
           The study also turned up a methodological warning. Across the six working arms, ranking
-          by the in-domain dev set runs opposite to both external tests (Spearman &minus;0.60
-          against FLORES), while the two external tests agree with each other. Including arm D
+          by the in-domain dev set runs opposite to FLORES (Spearman &minus;0.60). Including arm D
           flips that correlation to about zero, because one catastrophic arm ranked last on
           everything hides the inversion. A validation curve on in-domain data cannot pick the
           model here.

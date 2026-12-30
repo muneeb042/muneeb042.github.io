@@ -1,5 +1,5 @@
 % CV source. Build: cd cv && latexmk -pdf cv.tex && cp cv.pdf ../cv.pdf
-% Numbers about the Kashmiri project follow the Translation research ledger; see README.md.
+% Numbers about the Kashmiri project must match the write-up page; see README.md.
 \documentclass[10pt,letterpaper]{article}
 \usepackage[left=0.6in,right=0.6in,top=0.5in,bottom=0.55in]{geometry}
 \usepackage[T1]{fontenc}
@@ -89,7 +89,7 @@
 \item Trained a \textbf{52.3M-parameter encoder--decoder Transformer from scratch} in PyTorch (joint 16k SentencePiece vocabulary, tied embeddings, direction tags, bf16) on a 10.75\,GiB slice of a shared H100.
 \item Built a \textbf{212,424-pair parallel corpus} from 8 sources with a Kashmiri language-ID filter (80.3\% recall overall, 33.6\% on 1--4 token sentences), near-duplicate detection, and LaBSE/LASER alignment scores.
 \item On FLORES-200 devtest (chrF++): \textbf{parity with NLLB-600M into Kashmiri} (31.87 vs 31.06) at about a twelfth of the size, and \textbf{7.65 behind out of Kashmiri} (45.87 vs 53.52); all baselines (NLLB, IndicTrans2, Microsoft Translator, a Gemma-3 system) scored through one pipeline.
-\item A seven-arm, capacity-matched architecture study showed that at this data scale only Pre-LN moved the score beyond seed noise, and that in-domain dev ranking runs opposite to both external tests.
+\item A seven-arm, capacity-matched architecture study showed that at this data scale no variant beat a plain change of seed into Kashmiri, and that ranking models on in-domain dev data runs opposite to FLORES.
 \item Found that 72\% of the FLORES-200 Kashmiri devtest has near-duplicates in public training corpora, invisible to exact-hash checks; removed them at a cost of 0.74\% of the training data.
 \end{itemize}
 

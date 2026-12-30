@@ -100,3 +100,17 @@ test("on phones, entries without a thumbnail keep a single full-width column", (
   assert.match(block, /\.sheet \.item--plain\s*\{[^}]*grid-template-columns:\s*1fr/, "mobile .item rule would squeeze plain entries into the 96px column");
   assert.ok(block.indexOf(".sheet .item--plain") > block.indexOf(".sheet .item {"), "plain rule must come after the generic mobile .item rule");
 });
+
+test("stylesheet links carry the current CSS hash, so phones never keep a stale stylesheet", async () => {
+  const { createHash } = await import("node:crypto");
+  for (const page of htmlFiles()) {
+    const doc = loadDoc(page);
+    for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+      const href = link.getAttribute("href");
+      const m = href.match(/css\/(style|print)\.css\?v=([0-9a-f]{8})$/);
+      assert.ok(m, `${page}: ${href} has no version stamp`);
+      const want = createHash("sha256").update(readFileSync(join(ROOT, `css/${m[1]}.css`))).digest("hex").slice(0, 8);
+      assert.equal(m[2], want, `${page}: stale stamp on ${href}; run node tools/stamp-css.mjs`);
+    }
+  }
+});

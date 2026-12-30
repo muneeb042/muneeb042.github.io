@@ -15,8 +15,8 @@
       property="og:description"
       content="M.Tech CSE at NIT Srinagar working on multimodal AI: GUI grounding and efficient document understanding. ECCV 2026 co-author. Seeking a PhD position for Fall 2027."
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/print.css" media="print" />
+    <link rel="stylesheet" href="css/style.css?v=40334bc8" />
+    <link rel="stylesheet" href="css/print.css?v=85b0ed97" media="print" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -222,11 +222,11 @@
               <strong>212,424-pair parallel corpus</strong> assembled from eight sources, with a
               language-ID filter written for how Kashmiri is actually spelled; a
               <strong>52.3M-parameter Transformer</strong> trained from scratch on a slice of a shared
-              H100; and an evaluation against six other systems in both directions. Into Kashmiri it
+              H100; and an evaluation against five other systems in both directions. Into Kashmiri it
               reaches parity with NLLB-600M (31.87 vs 31.06 chrF++) at about a twelfth of the size;
               out of Kashmiri it is 7.65 behind (45.87 vs 53.52). A seven-arm, capacity-matched
-              architecture study then showed that at this data scale the recipe is not the lever:
-              only removing Pre-LN moved the score beyond seed noise.
+              architecture study then showed that at this data scale the recipe is not the lever: into
+              Kashmiri, no variant beat a plain change of random seed.
             </p>
             <figure class="mtx-gif">
               <img src="assets/img/kashmiri-examples.gif" width="900" height="410" loading="lazy"

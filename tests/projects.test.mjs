@@ -5,7 +5,7 @@ import { loadDoc, readHtml } from "./lib/dom.mjs";
 test("projects section holds exactly four items and no chess trainer", () => {
   const doc = loadDoc("index.html");
   assert.equal(doc.querySelectorAll("#projects .item").length, 4);
-  assert.doesNotMatch(readHtml("index.html"), /chess/i, "AI Chess Trainer is cut (spec §4)");
+  assert.doesNotMatch(readHtml("index.html"), /chess/i, "AI Chess Trainer is cut");
 });
 
 test("Kashmiri entry leads the projects, gives both directions, and links to the write-up", () => {
@@ -15,7 +15,7 @@ test("Kashmiri entry leads the projects, gives both directions, and links to the
   assert.match(kashmiri.textContent, /Kashmiri/, "Kashmiri NMT must lead the projects section");
   assert.match(kashmiri.textContent, /31\.87/, "must state the En->Ks figure");
   assert.match(kashmiri.textContent, /45\.87/, "must state the Ks->En figure beside it");
-  assert.doesNotMatch(kashmiri.textContent, /72%/, "contamination is no longer the headline (user, 2026-12-21)");
+  assert.doesNotMatch(kashmiri.textContent, /72%/, "contamination is no longer the headline");
   assert.ok(
     kashmiri.querySelector('a[href="projects/kashmiri-nmt.html"]'),
     "must link to the write-up",

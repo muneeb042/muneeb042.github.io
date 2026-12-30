@@ -18,3 +18,12 @@ cv/*.fls
 cv/*.fdb_latexmk
 cv/*.synctex.gz
 cv/cv.pdf
+
+# Internal notes and guards. Everything tracked here is public.
+docs/superpowers/
+tests/private/
+
+# Source material, not part of the site
+/Profile.pdf
+/WhatsApp Image*
+/assets/img/dp.jpeg
